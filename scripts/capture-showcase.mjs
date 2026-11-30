@@ -157,6 +157,10 @@ export async function runCaptureWithBrowser(browser) {
   const stagePage = await browser.newPage();
   try {
     await page.setViewport({ width: 1760, height: 1100, deviceScaleFactor: 2 });
+    await page.emulateMediaFeatures([
+      { name: 'prefers-reduced-motion', value: 'no-preference' },
+      { name: 'prefers-color-scheme', value: 'light' },
+    ]);
     await page.goto(`${baseUrl}/v2/dashboard`, { waitUntil: 'networkidle2' });
     await page.waitForSelector('nav, aside, .sidebar', { timeout: 20000 });
 
@@ -174,14 +178,28 @@ export async function runCaptureWithBrowser(browser) {
     }) {
       await page.setViewport({ width, height, deviceScaleFactor: scale });
       await page.emulateMediaFeatures([
-        { name: 'prefers-reduced-motion', value: 'reduce' },
+        { name: 'prefers-reduced-motion', value: 'no-preference' },
         { name: 'prefers-color-scheme', value: theme },
       ]);
       await page.evaluate(
         ({ loc, th }) => {
-          localStorage.setItem('cli-proxy-language', loc);
-          localStorage.setItem('cli-proxy-theme', th);
-          document.documentElement.dataset.theme = th;
+          const persistedTheme = th === 'dark' ? 'dark' : 'white';
+          const resolvedTheme = th === 'dark' ? 'dark' : 'light';
+          localStorage.setItem(
+            'cli-proxy-language',
+            JSON.stringify({ state: { language: loc }, version: 0 })
+          );
+          localStorage.setItem(
+            'cli-proxy-theme',
+            JSON.stringify({ state: { theme: persistedTheme, resolvedTheme }, version: 0 })
+          );
+          localStorage.setItem(
+            'cli-proxy-visual-effects',
+            JSON.stringify({ state: { mode: 'full' }, version: 0 })
+          );
+          document.documentElement.classList.toggle('light', resolvedTheme === 'light');
+          document.documentElement.setAttribute('data-theme', persistedTheme);
+          document.documentElement.setAttribute('data-visual-effects', 'full');
         },
         { loc: locale, th: theme }
       );
@@ -244,6 +262,59 @@ export async function runCaptureWithBrowser(browser) {
         const b = getComputedStyle(document.body).backgroundColor;
         return b && b !== 'rgba(0, 0, 0, 0)' ? b : th === 'dark' ? '#0b1120' : '#f8fafc';
       }, theme);
+      if (width >= 1024) {
+        const glassCheck = await page.evaluate(() => {
+          const sidebar = document.querySelector('.sidebar');
+          if (!sidebar) {
+            return { found: false };
+          }
+          const style = getComputedStyle(sidebar);
+          const backdropFilter = style.backdropFilter || '';
+          const webkitBackdropFilter =
+            style.webkitBackdropFilter || style.getPropertyValue('-webkit-backdrop-filter') || '';
+          const backgroundColor = style.backgroundColor || '';
+          const parseAlpha = (color) => {
+            if (!color || color === 'transparent') return 0;
+            const rgbaMatch = color.match(
+              /^rgba?\(\s*[\d.]+[\s,]+[\d.]+[\s,]+[\d.]+(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i
+            );
+            if (rgbaMatch) {
+              if (rgbaMatch[1] == null) return 1;
+              return rgbaMatch[1].endsWith('%')
+                ? parseFloat(rgbaMatch[1]) / 100
+                : parseFloat(rgbaMatch[1]);
+            }
+            const slashMatch = color.match(/\/\s*([\d.]+%?)\s*\)$/);
+            if (slashMatch) {
+              return slashMatch[1].endsWith('%')
+                ? parseFloat(slashMatch[1]) / 100
+                : parseFloat(slashMatch[1]);
+            }
+            return 1;
+          };
+          const alpha = parseAlpha(backgroundColor);
+          const hasBlur = /blur\(/i.test(backdropFilter) || /blur\(/i.test(webkitBackdropFilter);
+          const isTranslucent = Number.isFinite(alpha) && alpha > 0 && alpha < 0.85;
+          return {
+            found: true,
+            backdropFilter,
+            webkitBackdropFilter,
+            backgroundColor,
+            alpha,
+            hasBlur,
+            isTranslucent,
+            dataTheme: document.documentElement.getAttribute('data-theme'),
+            dataVisualEffects: document.documentElement.getAttribute('data-visual-effects'),
+            reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            reducedTransparency: window.matchMedia('(prefers-reduced-transparency: reduce)').matches,
+          };
+        });
+        if (!glassCheck.found || !glassCheck.hasBlur || !glassCheck.isTranslucent) {
+          throw new Error(
+            `Frosted-glass sidebar failed to engage on ${route} (${locale}, ${theme}, ${width}x${height}): ${JSON.stringify(glassCheck)}`
+          );
+        }
+      }
       const buf = await page.screenshot({ type: 'png' });
       return { dataUrl: `data:image/png;base64,${Buffer.from(buf).toString('base64')}`, bg };
     }
