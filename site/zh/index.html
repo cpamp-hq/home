@@ -40,10 +40,20 @@
         r.classList.add('js');
         var t = localStorage.getItem('cpamp-theme');
         if (t === 'light' || t === 'dark') r.dataset.theme = t;
+        var d = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        var p = document.createElement('link');
+        p.rel = 'preload';
+        p.as = 'image';
+        p.type = 'image/webp';
+        p.fetchPriority = 'high';
+        p.href = '/assets/img/dashboard-zh-' + (d ? 'dark' : 'light') + '.webp';
+        document.head.appendChild(p);
       } catch (_) {}
     </script>
-    <link rel="preload" as="image" href="/assets/img/dashboard-zh-light.webp" type="image/webp" media="(prefers-color-scheme: light)" />
-    <link rel="preload" as="image" href="/assets/img/dashboard-zh-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" />
+    <noscript>
+      <link rel="preload" as="image" href="/assets/img/dashboard-zh-light.webp" type="image/webp" media="(prefers-color-scheme: light)" />
+      <link rel="preload" as="image" href="/assets/img/dashboard-zh-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" />
+    </noscript>
     <link rel="stylesheet" href="/assets/styles.css" />
     <script src="/assets/site.js" defer></script>
 
@@ -233,13 +243,13 @@
               </a>
               <a class="pill pill-beta" href="#channels">
                 <span class="pill-tag pill-tag-warn">v2 Beta</span>
-                <span>在线演示与架构预览</span>
+                <span>下一代单镜像架构</span>
                 <span class="pill-arrow" aria-hidden="true">→</span>
               </a>
             </div>
             <h1>看清 AI 网关里的<br /><span class="grad">每一次请求</span></h1>
             <p class="hero-lead">
-              面向 CPA / CLIProxyAPI 的自托管管理面板与可观测平台。集中管理多模型 Provider、OAuth 凭证与客户端密钥，本地持久化请求历史，精准核算 Token 成本，并实时掌控配额窗口与账号健康。
+              面向 CPA / CLIProxyAPI 的自托管管理与可观测控制面。集中管理多模型凭证与客户端密钥，本地持久化请求轨迹、核算 Token 成本，并实时追踪配额窗口与账号健康。
             </p>
             <div class="cta-row">
               <a class="btn btn-primary" href="https://cpamp-docs.seakee.dev/guide/getting-started.html">快速开始</a>
@@ -254,28 +264,31 @@
           </div>
 
           <div class="hero-stage">
-            <div class="hero-tabs" role="tablist" aria-label="控制台视图" data-hero-tabs>
-              <button class="hero-tab" role="tab" id="hero-tab-dashboard" aria-selected="true" aria-controls="hero-panel-dashboard" tabindex="0">仪表盘</button>
-              <button class="hero-tab" role="tab" id="hero-tab-monitoring" aria-selected="false" aria-controls="hero-panel-monitoring" tabindex="-1">请求监控</button>
-              <button class="hero-tab" role="tab" id="hero-tab-usage" aria-selected="false" aria-controls="hero-panel-usage" tabindex="-1">用量分析</button>
-              <button class="hero-tab" role="tab" id="hero-tab-quotas" aria-selected="false" aria-controls="hero-panel-quotas" tabindex="-1">凭证配额</button>
+            <div class="hero-stage-head">
+              <div class="hero-tabs" role="tablist" aria-label="控制台视图" data-hero-tabs>
+                <button class="hero-tab" role="tab" id="hero-tab-dashboard" aria-selected="true" aria-controls="hero-panel-dashboard" tabindex="0">仪表盘</button>
+                <button class="hero-tab" role="tab" id="hero-tab-monitoring" aria-selected="false" aria-controls="hero-panel-monitoring" tabindex="-1">请求监控</button>
+                <button class="hero-tab" role="tab" id="hero-tab-usage" aria-selected="false" aria-controls="hero-panel-usage" tabindex="-1">用量分析</button>
+                <button class="hero-tab" role="tab" id="hero-tab-quotas" aria-selected="false" aria-controls="hero-panel-quotas" tabindex="-1">凭证配额</button>
+              </div>
+              <p class="hero-stage-note"><span class="note-dot" aria-hidden="true"></span>界面预览基于 v2 Beta 控制台 · 默认安装通道为 v1.14.10 稳定版</p>
             </div>
             <div class="hero-panels">
               <div class="hero-panel theme-shot" role="tabpanel" id="hero-panel-dashboard" aria-labelledby="hero-tab-dashboard">
-                <img class="shot-light" src="/assets/img/dashboard-zh-light.webp" width="2720" height="1808" alt="CPA Manager Plus 浅色模式仪表盘：关键 KPI、流量趋势、请求健康时间线与 Token 构成" loading="lazy" decoding="async" />
-                <img class="shot-dark" src="/assets/img/dashboard-zh-dark.webp" width="2720" height="1808" alt="CPA Manager Plus 深色模式仪表盘：关键 KPI、流量趋势、请求健康时间线与 Token 构成" loading="lazy" decoding="async" />
+                <img class="shot-light" src="/assets/img/dashboard-zh-light.webp" width="2720" height="1760" alt="CPA Manager Plus 浅色模式仪表盘：关键 KPI、流量趋势、请求健康时间线与 Token 构成" loading="lazy" fetchpriority="high" decoding="async" />
+                <img class="shot-dark" src="/assets/img/dashboard-zh-dark.webp" width="2720" height="1760" alt="CPA Manager Plus 深色模式仪表盘：关键 KPI、流量趋势、请求健康时间线与 Token 构成" loading="lazy" fetchpriority="high" decoding="async" />
               </div>
               <div class="hero-panel theme-shot" role="tabpanel" id="hero-panel-monitoring" aria-labelledby="hero-tab-monitoring" hidden>
-                <img class="shot-light" src="/assets/img/monitoring-zh-light.webp" width="2720" height="1808" alt="浅色模式请求监控：实时请求列表、状态、延迟与脱敏失败诊断" loading="lazy" decoding="async" />
-                <img class="shot-dark" src="/assets/img/monitoring-zh-dark.webp" width="2720" height="1808" alt="深色模式请求监控：实时请求列表、状态、延迟与脱敏失败诊断" loading="lazy" decoding="async" />
+                <img class="shot-light" src="/assets/img/monitoring-zh-light.webp" width="2720" height="1760" alt="浅色模式请求监控：实时请求列表、状态、延迟与脱敏失败诊断" loading="lazy" decoding="async" />
+                <img class="shot-dark" src="/assets/img/monitoring-zh-dark.webp" width="2720" height="1760" alt="深色模式请求监控：实时请求列表、状态、延迟与脱敏失败诊断" loading="lazy" decoding="async" />
               </div>
               <div class="hero-panel theme-shot" role="tabpanel" id="hero-panel-usage" aria-labelledby="hero-tab-usage" hidden>
-                <img class="shot-light" src="/assets/img/usage-analytics-zh-light.webp" width="2720" height="1808" alt="浅色模式用量分析：按模型与账号拆解 Token 消耗与成本" loading="lazy" decoding="async" />
-                <img class="shot-dark" src="/assets/img/usage-analytics-zh-dark.webp" width="2720" height="1808" alt="深色模式用量分析：按模型与账号拆解 Token 消耗与成本" loading="lazy" decoding="async" />
+                <img class="shot-light" src="/assets/img/usage-analytics-zh-light.webp" width="2720" height="1760" alt="浅色模式用量分析：按模型与账号拆解 Token 消耗与成本" loading="lazy" decoding="async" />
+                <img class="shot-dark" src="/assets/img/usage-analytics-zh-dark.webp" width="2720" height="1760" alt="深色模式用量分析：按模型与账号拆解 Token 消耗与成本" loading="lazy" decoding="async" />
               </div>
               <div class="hero-panel theme-shot" role="tabpanel" id="hero-panel-quotas" aria-labelledby="hero-tab-quotas" hidden>
-                <img class="shot-light" src="/assets/img/credential-quota-zh-light.webp" width="2720" height="1808" alt="浅色模式凭证配额：配额窗口、用量预测与重置证据" loading="lazy" decoding="async" />
-                <img class="shot-dark" src="/assets/img/credential-quota-zh-dark.webp" width="2720" height="1808" alt="深色模式凭证配额：配额窗口、用量预测与重置证据" loading="lazy" decoding="async" />
+                <img class="shot-light" src="/assets/img/credential-quota-zh-light.webp" width="2720" height="1760" alt="浅色模式凭证配额：配额窗口、用量预测与重置证据" loading="lazy" decoding="async" />
+                <img class="shot-dark" src="/assets/img/credential-quota-zh-dark.webp" width="2720" height="1760" alt="深色模式凭证配额：配额窗口、用量预测与重置证据" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -386,8 +399,8 @@
               <a class="text-link" href="https://cpamp-demo.seakee.dev/v2/monitoring">体验请求监控演示</a>
             </div>
             <figure class="shot-stage theme-shot">
-              <img class="shot-light" src="/assets/img/monitoring-zh-light.webp" width="2720" height="1808" loading="lazy" decoding="async" alt="浅色模式请求监控页面：实时请求列表、状态、延迟与失败诊断" />
-              <img class="shot-dark" src="/assets/img/monitoring-zh-dark.webp" width="2720" height="1808" loading="lazy" decoding="async" alt="深色模式请求监控页面：实时请求列表、状态、延迟与失败诊断" />
+              <img class="shot-light" src="/assets/img/monitoring-zh-light.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="浅色模式请求监控页面：实时请求列表、状态、延迟与失败诊断" />
+              <img class="shot-dark" src="/assets/img/monitoring-zh-dark.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="深色模式请求监控页面：实时请求列表、状态、延迟与失败诊断" />
             </figure>
           </div>
 
@@ -404,8 +417,8 @@
               <a class="text-link" href="https://cpamp-demo.seakee.dev/v2/usage-analytics">体验用量分析演示</a>
             </div>
             <figure class="shot-stage theme-shot">
-              <img class="shot-light" src="/assets/img/usage-analytics-zh-light.webp" width="2720" height="1808" loading="lazy" decoding="async" alt="浅色模式用量分析页面：按模型和账号拆解 Token 与成本" />
-              <img class="shot-dark" src="/assets/img/usage-analytics-zh-dark.webp" width="2720" height="1808" loading="lazy" decoding="async" alt="深色模式用量分析页面：按模型和账号拆解 Token 与成本" />
+              <img class="shot-light" src="/assets/img/usage-analytics-zh-light.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="浅色模式用量分析页面：按模型和账号拆解 Token 与成本" />
+              <img class="shot-dark" src="/assets/img/usage-analytics-zh-dark.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="深色模式用量分析页面：按模型和账号拆解 Token 与成本" />
             </figure>
           </div>
 
@@ -422,8 +435,8 @@
               <a class="text-link" href="https://cpamp-demo.seakee.dev/v2/accounts">体验凭证管理演示</a>
             </div>
             <figure class="shot-stage theme-shot">
-              <img class="shot-light" src="/assets/img/credential-quota-zh-light.webp" width="2720" height="1808" loading="lazy" decoding="async" alt="浅色模式凭证配额页面：配额窗口、用量、预测与重置证据" />
-              <img class="shot-dark" src="/assets/img/credential-quota-zh-dark.webp" width="2720" height="1808" loading="lazy" decoding="async" alt="深色模式凭证配额页面：配额窗口、用量、预测与重置证据" />
+              <img class="shot-light" src="/assets/img/credential-quota-zh-light.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="浅色模式凭证配额页面：配额窗口、用量、预测与重置证据" />
+              <img class="shot-dark" src="/assets/img/credential-quota-zh-dark.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="深色模式凭证配额页面：配额窗口、用量、预测与重置证据" />
             </figure>
           </div>
         </div>
@@ -600,7 +613,7 @@ bash install-cpamp.sh</code></pre>
                   </div>
                 </div>
                 <figure class="shot-stage v2-visual">
-                  <img src="/assets/img/v2-preview-split-zh.webp" width="2720" height="1808" loading="lazy" decoding="async" alt="CPAMP v2 Beta 单镜像运行时与受管 CPA v8 控制面亮暗斜切双主题预览" />
+                  <img src="/assets/img/v2-preview-split-zh.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="CPAMP v2 Beta 单镜像运行时与受管 CPA v8 控制面亮暗斜切双主题预览" />
                 </figure>
               </div>
 

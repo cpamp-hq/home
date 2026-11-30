@@ -4,7 +4,7 @@
  *
  * Captures synthetic demo views from a local checkout of cpamp-hq/demo/site/ (zero real credentials/PII)
  * at 2x/3x HiDPI scale and composites:
- *   - Paired light & dark framed desktop window WebPs (2720x1808 from 1760x1100 @ 2x)
+ *   - Paired light & dark framed desktop window WebPs (2720x1760 from 1760x1100 @ 2x)
  *   - Diagonal 58%->42% light/dark split WebPs (hero-split, v2-preview-split)
  *   - 3-phone staggered mobile mockups (2308x1700)
  *   - Bilingual 1200x630 OpenGraph cards (og.jpg, og-zh.jpg)
@@ -87,11 +87,11 @@ function buildWindowStageHtml(shot, theme) {
     : '0 28px 60px -18px rgba(15, 23, 42, 0.24), 0 10px 24px -12px rgba(15, 23, 42, 0.14)';
   return `<!doctype html><html><head><meta charset="utf-8"><style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 1360px; height: 904px; background: transparent; overflow: hidden; }
-    .stage { width: 1360px; height: 904px; padding: 30px 40px 44px; display: flex; align-items: flex-start; justify-content: center; }
-    .win { width: 1280px; height: 830px; border-radius: 16px; overflow: hidden; background: ${shot.bg}; border: 1px solid ${border}; box-shadow: ${shadow}; display: flex; flex-direction: column; }
-    .bar { height: 30px; padding: 0 14px; display: flex; align-items: center; gap: 7px; background: ${barBg}; border-bottom: 1px solid ${barBorder}; flex: none; }
-    .dot { width: 9.5px; height: 9.5px; border-radius: 50%; background: ${dotColor}; }
+    html, body { width: 1360px; height: 880px; background: transparent; overflow: hidden; }
+    .stage { width: 1360px; height: 880px; padding: 8px 20px 36px; display: flex; align-items: flex-start; justify-content: center; }
+    .win { width: 1320px; height: 836px; border-radius: 16px; overflow: hidden; background: ${shot.bg}; border: 1px solid ${border}; box-shadow: ${shadow}; display: flex; flex-direction: column; }
+    .bar { height: 26px; padding: 0 14px; display: flex; align-items: center; gap: 7px; background: ${barBg}; border-bottom: 1px solid ${barBorder}; flex: none; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: ${dotColor}; }
     .viewport { flex: 1; overflow: hidden; }
     .viewport img { display: block; width: 100%; height: auto; }
   </style></head><body><div class="stage"><div class="win"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="viewport"><img src="${shot.dataUrl}" alt="" /></div></div></div></body></html>`;
@@ -100,16 +100,16 @@ function buildWindowStageHtml(shot, theme) {
 function buildSplitStageHtml(lightShot, darkShot) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 1360px; height: 904px; background: transparent; overflow: hidden; }
-    .stage { width: 1360px; height: 904px; padding: 30px 40px 44px; display: flex; align-items: flex-start; justify-content: center; }
-    .frame { position: relative; width: 1280px; height: 830px; border-radius: 16px; box-shadow: 0 30px 64px -18px rgba(15, 23, 42, 0.34), 0 12px 26px -12px rgba(15, 23, 42, 0.2); }
+    html, body { width: 1360px; height: 880px; background: transparent; overflow: hidden; }
+    .stage { width: 1360px; height: 880px; padding: 8px 20px 36px; display: flex; align-items: flex-start; justify-content: center; }
+    .frame { position: relative; width: 1320px; height: 836px; border-radius: 16px; box-shadow: 0 30px 64px -18px rgba(15, 23, 42, 0.34), 0 12px 26px -12px rgba(15, 23, 42, 0.2); }
     .pane { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
     .pane.light { background: ${lightShot.bg}; border: 1px solid rgba(15, 23, 42, 0.12); }
     .pane.dark { background: ${darkShot.bg}; border: 1px solid rgba(148, 163, 184, 0.24); clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%); }
-    .bar { height: 30px; padding: 0 14px; display: flex; align-items: center; gap: 7px; flex: none; }
+    .bar { height: 26px; padding: 0 14px; display: flex; align-items: center; gap: 7px; flex: none; }
     .pane.light .bar { background: #f1f5f9; border-bottom: 1px solid rgba(15, 23, 42, 0.07); }
     .pane.dark .bar { background: #0f172a; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
-    .dot { width: 9.5px; height: 9.5px; border-radius: 50%; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
     .pane.light .dot { background: rgba(15, 23, 42, 0.18); }
     .pane.dark .dot { background: rgba(255, 255, 255, 0.22); }
     .viewport { flex: 1; overflow: hidden; }
@@ -118,7 +118,7 @@ function buildSplitStageHtml(lightShot, darkShot) {
   </style></head><body><div class="stage"><div class="frame">
     <div class="pane light"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="viewport"><img src="${lightShot.dataUrl}" alt="" /></div></div>
     <div class="pane dark"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="viewport"><img src="${darkShot.dataUrl}" alt="" /></div></div>
-    <svg class="seam" viewBox="0 0 1280 830" preserveAspectRatio="none"><defs><filter id="sh" x="-20%" y="-10%" width="140%" height="120%"><feDropShadow dx="-3" dy="0" stdDeviation="4.5" flood-color="#020617" flood-opacity="0.34" /></filter></defs><line x1="742.4" y1="0" x2="537.6" y2="830" stroke="#ffffff" stroke-opacity="0.92" stroke-width="2.4" filter="url(#sh)" /></svg>
+    <svg class="seam" viewBox="0 0 1320 836" preserveAspectRatio="none"><defs><filter id="sh" x="-20%" y="-10%" width="140%" height="120%"><feDropShadow dx="-3" dy="0" stdDeviation="4.5" flood-color="#020617" flood-opacity="0.34" /></filter></defs><line x1="765.6" y1="0" x2="554.4" y2="836" stroke="#ffffff" stroke-opacity="0.92" stroke-width="2.4" filter="url(#sh)" /></svg>
   </div></div></body></html>`;
 }
 
@@ -156,6 +156,25 @@ export async function runCaptureWithBrowser(browser) {
   const page = await browser.newPage();
   const stagePage = await browser.newPage();
   try {
+    await page.evaluateOnNewDocument(() => {
+      const RealDate = Date;
+      const anchor = new RealDate();
+      anchor.setHours(21, 42, 18, 0);
+      const delta = anchor.getTime() - RealDate.now();
+      class ShiftedDate extends RealDate {
+        constructor(...args) {
+          if (args.length === 0) {
+            super(RealDate.now() + delta);
+          } else {
+            super(...args);
+          }
+        }
+        static now() {
+          return RealDate.now() + delta;
+        }
+      }
+      window.Date = ShiftedDate;
+    });
     await page.setViewport({ width: 1760, height: 1100, deviceScaleFactor: 2 });
     await page.emulateMediaFeatures([
       { name: 'prefers-reduced-motion', value: 'no-preference' },
@@ -373,15 +392,15 @@ export async function runCaptureWithBrowser(browser) {
         }
         const lPath = path.join(OUT_IMG_DIR, `${spec.key}${loc.suffix}-light.webp`);
         const dPath = path.join(OUT_IMG_DIR, `${spec.key}${loc.suffix}-dark.webp`);
-        await compositeToWebp(buildWindowStageHtml(lightShot, 'light'), 1360, 904, 2, lPath);
-        await compositeToWebp(buildWindowStageHtml(darkShot, 'dark'), 1360, 904, 2, dPath);
+        await compositeToWebp(buildWindowStageHtml(lightShot, 'light'), 1360, 880, 2, lPath);
+        await compositeToWebp(buildWindowStageHtml(darkShot, 'dark'), 1360, 880, 2, dPath);
         fs.copyFileSync(lPath, path.join(OUT_IMG_DIR, `${spec.key}${loc.suffix}.webp`));
       }
 
       await compositeToWebp(
         buildSplitStageHtml(dashLight, dashDark),
         1360,
-        904,
+        880,
         2,
         path.join(OUT_IMG_DIR, `hero-split${loc.suffix}.webp`)
       );
@@ -405,7 +424,7 @@ export async function runCaptureWithBrowser(browser) {
       await compositeToWebp(
         buildSplitStageHtml(runtimeLight, runtimeDark),
         1360,
-        904,
+        880,
         2,
         path.join(OUT_IMG_DIR, `v2-preview-split${loc.suffix}.webp`)
       );
