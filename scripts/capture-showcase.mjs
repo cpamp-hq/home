@@ -4,7 +4,7 @@
  *
  * Captures synthetic demo views from a local checkout of cpamp-hq/demo/site/ (zero real credentials/PII)
  * at 2x/3x HiDPI scale and composites:
- *   - Paired light & dark framed desktop window WebPs (2576x1760)
+ *   - Paired light & dark framed desktop window WebPs (2720x1808 from 1760x1100 @ 2x)
  *   - Diagonal 58%->42% light/dark split WebPs (hero-split, v2-preview-split)
  *   - 3-phone staggered mobile mockups (2308x1700)
  *   - Bilingual 1200x630 OpenGraph cards (og.jpg, og-zh.jpg)
@@ -19,8 +19,8 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT_DIR = path.resolve(__dirname, '..');
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(SCRIPT_DIR, '..');
 const DEMO_SITE_DIR = path.resolve(
   process.env.DEMO_SITE_DIR || path.join(ROOT_DIR, '..', 'demo', 'site')
 );
@@ -87,9 +87,9 @@ function buildWindowStageHtml(shot, theme) {
     : '0 28px 60px -18px rgba(15, 23, 42, 0.24), 0 10px 24px -12px rgba(15, 23, 42, 0.14)';
   return `<!doctype html><html><head><meta charset="utf-8"><style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 1288px; height: 880px; background: transparent; overflow: hidden; }
-    .stage { width: 1288px; height: 880px; padding: 34px 44px 50px; display: flex; align-items: flex-start; justify-content: center; }
-    .win { width: 1200px; height: 796px; border-radius: 16px; overflow: hidden; background: ${shot.bg}; border: 1px solid ${border}; box-shadow: ${shadow}; display: flex; flex-direction: column; }
+    html, body { width: 1360px; height: 904px; background: transparent; overflow: hidden; }
+    .stage { width: 1360px; height: 904px; padding: 30px 40px 44px; display: flex; align-items: flex-start; justify-content: center; }
+    .win { width: 1280px; height: 830px; border-radius: 16px; overflow: hidden; background: ${shot.bg}; border: 1px solid ${border}; box-shadow: ${shadow}; display: flex; flex-direction: column; }
     .bar { height: 30px; padding: 0 14px; display: flex; align-items: center; gap: 7px; background: ${barBg}; border-bottom: 1px solid ${barBorder}; flex: none; }
     .dot { width: 9.5px; height: 9.5px; border-radius: 50%; background: ${dotColor}; }
     .viewport { flex: 1; overflow: hidden; }
@@ -100,9 +100,9 @@ function buildWindowStageHtml(shot, theme) {
 function buildSplitStageHtml(lightShot, darkShot) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 1288px; height: 880px; background: transparent; overflow: hidden; }
-    .stage { width: 1288px; height: 880px; padding: 34px 44px 50px; display: flex; align-items: flex-start; justify-content: center; }
-    .frame { position: relative; width: 1200px; height: 796px; border-radius: 16px; box-shadow: 0 30px 64px -18px rgba(15, 23, 42, 0.34), 0 12px 26px -12px rgba(15, 23, 42, 0.2); }
+    html, body { width: 1360px; height: 904px; background: transparent; overflow: hidden; }
+    .stage { width: 1360px; height: 904px; padding: 30px 40px 44px; display: flex; align-items: flex-start; justify-content: center; }
+    .frame { position: relative; width: 1280px; height: 830px; border-radius: 16px; box-shadow: 0 30px 64px -18px rgba(15, 23, 42, 0.34), 0 12px 26px -12px rgba(15, 23, 42, 0.2); }
     .pane { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
     .pane.light { background: ${lightShot.bg}; border: 1px solid rgba(15, 23, 42, 0.12); }
     .pane.dark { background: ${darkShot.bg}; border: 1px solid rgba(148, 163, 184, 0.24); clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%); }
@@ -118,7 +118,7 @@ function buildSplitStageHtml(lightShot, darkShot) {
   </style></head><body><div class="stage"><div class="frame">
     <div class="pane light"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="viewport"><img src="${lightShot.dataUrl}" alt="" /></div></div>
     <div class="pane dark"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="viewport"><img src="${darkShot.dataUrl}" alt="" /></div></div>
-    <svg class="seam" viewBox="0 0 1200 796" preserveAspectRatio="none"><defs><filter id="sh" x="-20%" y="-10%" width="140%" height="120%"><feDropShadow dx="-3" dy="0" stdDeviation="4.5" flood-color="#020617" flood-opacity="0.34" /></filter></defs><line x1="696" y1="0" x2="504" y2="796" stroke="#ffffff" stroke-opacity="0.92" stroke-width="2.4" filter="url(#sh)" /></svg>
+    <svg class="seam" viewBox="0 0 1280 830" preserveAspectRatio="none"><defs><filter id="sh" x="-20%" y="-10%" width="140%" height="120%"><feDropShadow dx="-3" dy="0" stdDeviation="4.5" flood-color="#020617" flood-opacity="0.34" /></filter></defs><line x1="742.4" y1="0" x2="537.6" y2="830" stroke="#ffffff" stroke-opacity="0.92" stroke-width="2.4" filter="url(#sh)" /></svg>
   </div></div></body></html>`;
 }
 
@@ -145,24 +145,33 @@ function buildMobileStageHtml(shots) {
   </style></head><body><div class="stage">${cards}</div></body></html>`;
 }
 
-async function main() {
+export async function runCaptureWithBrowser(browser) {
   if (!fs.existsSync(path.join(DEMO_SITE_DIR, 'v2', 'index.html'))) {
     throw new Error(`Demo v2 build not found at ${DEMO_SITE_DIR}/v2/index.html`);
   }
-  const puppeteer = await import('puppeteer');
   fs.mkdirSync(OUT_IMG_DIR, { recursive: true });
   const logoWhiteSvg = fs.readFileSync(path.join(OUT_ASSETS_DIR, 'logo-white.svg'), 'utf8');
   const { server, baseUrl } = await startDemoServer(DEMO_SITE_DIR);
-  const browser = await puppeteer.default.launch({ headless: true });
 
+  const page = await browser.newPage();
+  const stagePage = await browser.newPage();
   try {
-    const page = await browser.newPage();
-    const stagePage = await browser.newPage();
-    await page.setViewport({ width: 1440, height: 920, deviceScaleFactor: 2 });
+    await page.setViewport({ width: 1760, height: 1100, deviceScaleFactor: 2 });
     await page.goto(`${baseUrl}/v2/dashboard`, { waitUntil: 'networkidle2' });
     await page.waitForSelector('nav, aside, .sidebar', { timeout: 20000 });
 
-    async function captureRawShot({ route, locale, theme, width, height, scale, cardMode }) {
+    async function captureRawShot({
+      route,
+      locale,
+      theme,
+      width,
+      height,
+      scale,
+      cardMode = false,
+      refreshQuota = false,
+      scrollSelector = '',
+      scrollHeaderOffset = 68,
+    }) {
       await page.setViewport({ width, height, deviceScaleFactor: scale });
       await page.emulateMediaFeatures([
         { name: 'prefers-reduced-motion', value: 'reduce' },
@@ -181,7 +190,7 @@ async function main() {
       await page.addStyleTag({
         content: `
           *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; caret-color: transparent !important; }
-          #cpamp-v2-demo-badge { display: none !important; }
+          #cpamp-v2-demo-badge, .notification-container, [class*="NotificationContainer"] { display: none !important; }
           ::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
         `,
       });
@@ -190,7 +199,7 @@ async function main() {
           const btns = Array.from(
             document.querySelectorAll('.sidebar button[aria-expanded="false"], aside button[aria-expanded="false"]')
           );
-          for (const b of btns.slice(0, 3)) b.click();
+          for (const b of btns) b.click();
         });
       }
       if (cardMode) {
@@ -198,14 +207,39 @@ async function main() {
           const btns = Array.from(document.querySelectorAll('button'));
           const cardBtn = btns.find((b) => /^(卡片|Card|Cards)$/i.test((b.textContent || '').trim()));
           if (cardBtn) cardBtn.click();
-          if (window.innerWidth < 600) {
-            const codexChip = btns.find((b) => /^Codex\s+\d+/i.test((b.textContent || '').trim()));
-            if (codexChip) codexChip.click();
-          }
         });
-        await new Promise((r) => setTimeout(r, 500));
+        await new Promise((r) => setTimeout(r, 350));
       }
-      await new Promise((r) => setTimeout(r, 700));
+      if (refreshQuota) {
+        await page.evaluate(() => {
+          const btns = Array.from(document.querySelectorAll('button'));
+          const refreshBtn = btns.find((b) => /(刷新额度|Refresh quota)/i.test((b.textContent || '').trim()));
+          if (refreshBtn) refreshBtn.click();
+        });
+        await new Promise((r) => setTimeout(r, 1400));
+      } else {
+        await new Promise((r) => setTimeout(r, 700));
+      }
+      if (scrollSelector) {
+        await page.evaluate(
+          ({ sel, offset }) => {
+            const target = document.querySelector(sel);
+            if (!target) return;
+            const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+            window.scrollTo(0, top);
+            const scroller = Array.from(document.querySelectorAll('main, [class*="content"], [class*="Content"]')).find(
+              (el) => el.scrollHeight > el.clientHeight + 20
+            );
+            if (scroller) {
+              const sRect = scroller.getBoundingClientRect();
+              const tRect = target.getBoundingClientRect();
+              scroller.scrollTop = Math.max(0, scroller.scrollTop + (tRect.top - sRect.top) - 14);
+            }
+          },
+          { sel: scrollSelector, offset: scrollHeaderOffset }
+        );
+        await new Promise((r) => setTimeout(r, 250));
+      }
       const bg = await page.evaluate((th) => {
         const b = getComputedStyle(document.body).backgroundColor;
         return b && b !== 'rgba(0, 0, 0, 0)' ? b : th === 'dark' ? '#0b1120' : '#f8fafc';
@@ -229,10 +263,10 @@ async function main() {
     }
 
     const desktopSpecs = [
-      { key: 'dashboard', route: '/v2/dashboard', cardMode: false },
-      { key: 'monitoring', route: '/v2/monitoring', cardMode: false },
-      { key: 'usage-analytics', route: '/v2/usage-analytics', cardMode: false },
-      { key: 'credential-quota', route: '/v2/accounts', cardMode: true },
+      { key: 'dashboard', route: '/v2/dashboard', cardMode: false, refreshQuota: false },
+      { key: 'monitoring', route: '/v2/monitoring', cardMode: false, refreshQuota: false },
+      { key: 'usage-analytics', route: '/v2/usage-analytics', cardMode: false, refreshQuota: false },
+      { key: 'credential-quota', route: '/v2/accounts', cardMode: true, refreshQuota: true },
     ];
 
     for (const loc of [
@@ -246,19 +280,21 @@ async function main() {
           route: spec.route,
           locale: loc.code,
           theme: 'light',
-          width: 1440,
-          height: 920,
+          width: 1760,
+          height: 1100,
           scale: 2,
           cardMode: spec.cardMode,
+          refreshQuota: spec.refreshQuota,
         });
         const darkShot = await captureRawShot({
           route: spec.route,
           locale: loc.code,
           theme: 'dark',
-          width: 1440,
-          height: 920,
+          width: 1760,
+          height: 1100,
           scale: 2,
           cardMode: spec.cardMode,
+          refreshQuota: spec.refreshQuota,
         });
         if (spec.key === 'dashboard') {
           dashLight = lightShot;
@@ -266,48 +302,75 @@ async function main() {
         }
         const lPath = path.join(OUT_IMG_DIR, `${spec.key}${loc.suffix}-light.webp`);
         const dPath = path.join(OUT_IMG_DIR, `${spec.key}${loc.suffix}-dark.webp`);
-        await compositeToWebp(buildWindowStageHtml(lightShot, 'light'), 1288, 880, 2, lPath);
-        await compositeToWebp(buildWindowStageHtml(darkShot, 'dark'), 1288, 880, 2, dPath);
+        await compositeToWebp(buildWindowStageHtml(lightShot, 'light'), 1360, 904, 2, lPath);
+        await compositeToWebp(buildWindowStageHtml(darkShot, 'dark'), 1360, 904, 2, dPath);
         fs.copyFileSync(lPath, path.join(OUT_IMG_DIR, `${spec.key}${loc.suffix}.webp`));
       }
 
       await compositeToWebp(
         buildSplitStageHtml(dashLight, dashDark),
-        1288,
-        880,
+        1360,
+        904,
         2,
         path.join(OUT_IMG_DIR, `hero-split${loc.suffix}.webp`)
       );
 
-      const keysLight = await captureRawShot({
-        route: '/v2/api-keys',
+      const runtimeLight = await captureRawShot({
+        route: '/v2/system/runtime',
         locale: loc.code,
         theme: 'light',
-        width: 1440,
-        height: 920,
+        width: 1760,
+        height: 1100,
         scale: 2,
-        cardMode: false,
       });
-      const keysDark = await captureRawShot({
-        route: '/v2/api-keys',
+      const runtimeDark = await captureRawShot({
+        route: '/v2/system/runtime',
         locale: loc.code,
         theme: 'dark',
-        width: 1440,
-        height: 920,
+        width: 1760,
+        height: 1100,
         scale: 2,
-        cardMode: false,
       });
       await compositeToWebp(
-        buildSplitStageHtml(keysLight, keysDark),
-        1288,
-        880,
+        buildSplitStageHtml(runtimeLight, runtimeDark),
+        1360,
+        904,
         2,
         path.join(OUT_IMG_DIR, `v2-preview-split${loc.suffix}.webp`)
       );
 
-      const m1 = await captureRawShot({ route: '/v2/dashboard', locale: loc.code, theme: 'dark', width: 390, height: 844, scale: 3, cardMode: false });
-      const m2 = await captureRawShot({ route: '/v2/monitoring', locale: loc.code, theme: 'light', width: 390, height: 844, scale: 3, cardMode: false });
-      const m3 = await captureRawShot({ route: '/v2/accounts', locale: loc.code, theme: 'dark', width: 390, height: 844, scale: 3, cardMode: true });
+      const m1 = await captureRawShot({
+        route: '/v2/dashboard',
+        locale: loc.code,
+        theme: 'dark',
+        width: 390,
+        height: 790,
+        scale: 3,
+        scrollSelector: '[class*="dashboardMetricsGrid"], [class*="metricsGrid"]',
+        scrollHeaderOffset: 66,
+      });
+      const m2 = await captureRawShot({
+        route: '/v2/monitoring',
+        locale: loc.code,
+        theme: 'light',
+        width: 390,
+        height: 790,
+        scale: 3,
+        scrollSelector: '[class*="summaryGrid"]',
+        scrollHeaderOffset: 66,
+      });
+      const m3 = await captureRawShot({
+        route: '/v2/accounts',
+        locale: loc.code,
+        theme: 'dark',
+        width: 390,
+        height: 790,
+        scale: 3,
+        cardMode: true,
+        refreshQuota: true,
+        scrollSelector: '[class*="metricsSection"]',
+        scrollHeaderOffset: 66,
+      });
       await compositeToWebp(
         buildMobileStageHtml([
           { ...m1, theme: 'dark' },
@@ -322,25 +385,25 @@ async function main() {
 
       const isZh = loc.code === 'zh-CN';
       const ogTitleHtml = isZh ? '看清 AI 网关里的<br/>每一次请求' : 'See every AI gateway<br/>request clearly';
-      const ogSub = isZh
-        ? '面向 CLIProxyAPI 的自托管可观测、成本核算与凭证配额控制平面'
-        : 'Self-hosted observability, cost accounting & quota control plane for CLIProxyAPI';
+      const ogSubHtml = isZh
+        ? '面向 CLIProxyAPI 的自托管可观测、<br/>成本核算与凭证配额控制平面'
+        : 'Self-hosted observability, cost accounting<br/>&amp; quota control plane for CLIProxyAPI';
       const ogPills = isZh
         ? ['请求级追踪', 'Token 成本核算', '5h / 7d 配额巡检', '100% 本地自托管']
         : ['Request Tracing', 'Token Cost Ledger', '5h / 7d Quota Health', '100% Self-Hosted'];
       const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html, body { width: 1200px; height: 630px; overflow: hidden; background: radial-gradient(900px 500px at 85% 15%, rgba(37, 99, 235, 0.34), transparent 60%), radial-gradient(700px 420px at 15% 90%, rgba(16, 185, 129, 0.22), transparent 60%), #070c18; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-        .wrap { width: 1200px; height: 630px; padding: 52px 56px; display: grid; grid-template-columns: 490px 1fr; gap: 38px; align-items: center; }
+        .wrap { width: 1200px; height: 630px; padding: 52px 54px; display: grid; grid-template-columns: 484px 1fr; gap: 36px; align-items: center; }
         .brand { display: flex; align-items: center; margin-bottom: 26px; }
         .brand svg { height: 34px; width: auto; }
         h1 { font-size: ${isZh ? '42px' : '40px'}; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
-        p { font-size: 17px; line-height: 1.58; color: #94a3b8; margin-bottom: 28px; }
+        p { font-size: 17px; line-height: 1.62; color: #94a3b8; margin-bottom: 28px; }
         .pills { display: flex; flex-wrap: wrap; gap: 10px; }
         .pill { padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(148, 163, 184, 0.28); color: #bae6fd; }
-        .preview { width: 630px; height: 468px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(148, 163, 184, 0.28); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55); transform: perspective(1200px) rotateY(-5deg) translateX(10px); background: #0f172a; }
+        .preview { width: 644px; height: 472px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(148, 163, 184, 0.28); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55); transform: perspective(1200px) rotateY(-5deg) translateX(8px); background: #0f172a; }
         .preview img { width: 100%; height: auto; display: block; }
-      </style></head><body><div class="wrap"><div><div class="brand">${logoWhiteSvg}</div><h1>${ogTitleHtml}</h1><p>${ogSub}</p><div class="pills">${ogPills.map((t) => `<span class="pill">${t}</span>`).join('')}</div></div><div class="preview"><img src="${dashDark.dataUrl}" alt="" /></div></div></body></html>`;
+      </style></head><body><div class="wrap"><div><div class="brand">${logoWhiteSvg}</div><h1>${ogTitleHtml}</h1><p>${ogSubHtml}</p><div class="pills">${ogPills.map((t) => `<span class="pill">${t}</span>`).join('')}</div></div><div class="preview"><img src="${dashDark.dataUrl}" alt="" /></div></div></body></html>`;
       await stagePage.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
       await stagePage.setContent(ogHtml, { waitUntil: 'load' });
       fs.writeFileSync(
@@ -350,12 +413,25 @@ async function main() {
     }
     console.log('Successfully generated all Retina showcase WebP & OpenGraph assets.');
   } finally {
-    await browser.close();
+    await page.close().catch(() => {});
+    await stagePage.close().catch(() => {});
     server.close();
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+async function main() {
+  const puppeteer = await import('puppeteer');
+  const browser = await puppeteer.default.launch({ headless: true });
+  try {
+    await runCaptureWithBrowser(browser);
+  } finally {
+    await browser.close();
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
