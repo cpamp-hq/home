@@ -1,0 +1,361 @@
+#!/usr/bin/env node
+/**
+ * Reproducible Retina showcase screenshot & OpenGraph card compositor for cpamp-hq/home.
+ *
+ * Captures synthetic demo views from a local checkout of cpamp-hq/demo/site/ (zero real credentials/PII)
+ * at 2x/3x HiDPI scale and composites:
+ *   - Paired light & dark framed desktop window WebPs (2576x1760)
+ *   - Diagonal 58%->42% light/dark split WebPs (hero-split, v2-preview-split)
+ *   - 3-phone staggered mobile mockups (2308x1700)
+ *   - Bilingual 1200x630 OpenGraph cards (og.jpg, og-zh.jpg)
+ *
+ * Usage:
+ *   DEMO_SITE_DIR=../demo/site node scripts/capture-showcase.mjs
+ *   (Requires `puppeteer` or `puppeteer-core` resolvable in NODE_PATH / workspace.)
+ */
+
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
+const DEMO_SITE_DIR = path.resolve(
+  process.env.DEMO_SITE_DIR || path.join(ROOT_DIR, '..', 'demo', 'site')
+);
+const OUT_ASSETS_DIR = path.join(ROOT_DIR, 'site', 'assets');
+const OUT_IMG_DIR = path.join(OUT_ASSETS_DIR, 'img');
+
+const MIME_BY_EXT = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+};
+
+function startDemoServer(siteDir) {
+  const server = http.createServer((req, res) => {
+    const url = new URL(req.url || '/', 'http://localhost');
+    const pathname = decodeURIComponent(url.pathname);
+    if (pathname === '/v2') {
+      res.writeHead(301, { Location: `/v2/${url.search}` });
+      res.end();
+      return;
+    }
+    const rel = pathname.endsWith('/') ? `${pathname}index.html` : pathname;
+    const diskPath = path.resolve(siteDir, `.${rel}`);
+    if (!diskPath.startsWith(siteDir)) {
+      res.writeHead(403).end('Forbidden');
+      return;
+    }
+    if (fs.existsSync(diskPath) && fs.statSync(diskPath).isFile()) {
+      const ext = path.extname(diskPath).toLowerCase();
+      res.writeHead(200, {
+        'Content-Type': MIME_BY_EXT[ext] || 'application/octet-stream',
+        'Cache-Control': 'no-store',
+      });
+      fs.createReadStream(diskPath).pipe(res);
+      return;
+    }
+    const notFound = path.join(siteDir, '404.html');
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    fs.createReadStream(notFound).pipe(res);
+  });
+
+  return new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      resolve({ server, baseUrl: `http://localhost:${addr.port}` });
+    });
+  });
+}
+
+function buildWindowStageHtml(shot, theme) {
+  const isDark = theme === 'dark';
+  const border = isDark ? 'rgba(148, 163, 184, 0.22)' : 'rgba(15, 23, 42, 0.11)';
+  const dotColor = isDark ? 'rgba(255, 255, 255, 0.22)' : 'rgba(15, 23, 42, 0.18)';
+  const barBg = isDark ? '#0f172a' : '#f1f5f9';
+  const barBorder = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.07)';
+  const shadow = isDark
+    ? '0 30px 64px -18px rgba(0, 0, 0, 0.62), 0 12px 26px -12px rgba(0, 0, 0, 0.44)'
+    : '0 28px 60px -18px rgba(15, 23, 42, 0.24), 0 10px 24px -12px rgba(15, 23, 42, 0.14)';
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1288px; height: 880px; background: transparent; overflow: hidden; }
+    .stage { width: 1288px; height: 880px; padding: 34px 44px 50px; display: flex; align-items: flex-start; justify-content: center; }
+    .win { width: 1200px; height: 796px; border-radius: 16px; overflow: hidden; background: ${shot.bg}; border: 1px solid ${border}; box-shadow: ${shadow}; display: flex; flex-direction: column; }
+    .bar { height: 30px; padding: 0 14px; display: flex; align-items: center; gap: 7px; background: ${barBg}; border-bottom: 1px solid ${barBorder}; flex: none; }
+    .dot { width: 9.5px; height: 9.5px; border-radius: 50%; background: ${dotColor}; }
+    .viewport { flex: 1; overflow: hidden; }
+    .viewport img { display: block; width: 100%; height: auto; }
+  </style></head><body><div class="stage"><div class="win"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="viewport"><img src="${shot.dataUrl}" alt="" /></div></div></div></body></html>`;
+}
+
+function buildSplitStageHtml(lightShot, darkShot) {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1288px; height: 880px; background: transparent; overflow: hidden; }
+    .stage { width: 1288px; height: 880px; padding: 34px 44px 50px; display: flex; align-items: flex-start; justify-content: center; }
+    .frame { position: relative; width: 1200px; height: 796px; border-radius: 16px; box-shadow: 0 30px 64px -18px rgba(15, 23, 42, 0.34), 0 12px 26px -12px rgba(15, 23, 42, 0.2); }
+    .pane { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .pane.light { background: ${lightShot.bg}; border: 1px solid rgba(15, 23, 42, 0.12); }
+    .pane.dark { background: ${darkShot.bg}; border: 1px solid rgba(148, 163, 184, 0.24); clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%); }
+    .bar { height: 30px; padding: 0 14px; display: flex; align-items: center; gap: 7px; flex: none; }
+    .pane.light .bar { background: #f1f5f9; border-bottom: 1px solid rgba(15, 23, 42, 0.07); }
+    .pane.dark .bar { background: #0f172a; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+    .dot { width: 9.5px; height: 9.5px; border-radius: 50%; }
+    .pane.light .dot { background: rgba(15, 23, 42, 0.18); }
+    .pane.dark .dot { background: rgba(255, 255, 255, 0.22); }
+    .viewport { flex: 1; overflow: hidden; }
+    .viewport img { display: block; width: 100%; height: auto; }
+    .seam { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; border-radius: 16px; }
+  </style></head><body><div class="stage"><div class="frame">
+    <div class="pane light"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="viewport"><img src="${lightShot.dataUrl}" alt="" /></div></div>
+    <div class="pane dark"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="viewport"><img src="${darkShot.dataUrl}" alt="" /></div></div>
+    <svg class="seam" viewBox="0 0 1200 796" preserveAspectRatio="none"><defs><filter id="sh" x="-20%" y="-10%" width="140%" height="120%"><feDropShadow dx="-3" dy="0" stdDeviation="4.5" flood-color="#020617" flood-opacity="0.34" /></filter></defs><line x1="696" y1="0" x2="504" y2="796" stroke="#ffffff" stroke-opacity="0.92" stroke-width="2.4" filter="url(#sh)" /></svg>
+  </div></div></body></html>`;
+}
+
+function buildMobileStageHtml(shots) {
+  const cards = shots
+    .map((s, idx) => {
+      const isDark = s.theme === 'dark';
+      const statusColor = isDark ? 'rgba(248, 250, 252, 0.92)' : 'rgba(15, 23, 42, 0.88)';
+      const offset = idx === 1 ? 'transform: translateY(44px);' : '';
+      return `<div class="phone" style="${offset}"><div class="screen" style="background:${s.bg};"><div class="status" style="color:${statusColor};"><span>9:41</span><span class="island"></span><span class="bat" style="border-color:${statusColor};"><i style="background:${statusColor};"></i></span></div><img src="${s.dataUrl}" alt="" /></div></div>`;
+    })
+    .join('');
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1154px; height: 850px; background: transparent; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .stage { width: 1154px; height: 850px; padding: 36px 56px 76px; display: flex; align-items: flex-start; justify-content: center; gap: 44px; }
+    .phone { width: 318px; padding: 11px; border-radius: 50px; background: linear-gradient(145deg, #2b303c 0%, #14171f 55%, #0b0d13 100%); box-shadow: 0 30px 62px -18px rgba(15, 23, 42, 0.42), 0 12px 26px -12px rgba(15, 23, 42, 0.24), inset 0 0 0 1.5px rgba(255, 255, 255, 0.14); }
+    .screen { border-radius: 40px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18); }
+    .status { height: 36px; padding: 8px 24px 0; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; position: relative; }
+    .island { position: absolute; left: 50%; top: 9px; transform: translateX(-50%); width: 84px; height: 22px; border-radius: 999px; background: #05070b; }
+    .bat { width: 21px; height: 10.5px; border: 1.3px solid; border-radius: 3px; padding: 1.4px; display: inline-flex; align-items: stretch; opacity: 0.85; }
+    .bat i { display: block; width: 78%; border-radius: 1.2px; }
+    .screen img { display: block; width: 100%; height: auto; }
+  </style></head><body><div class="stage">${cards}</div></body></html>`;
+}
+
+async function main() {
+  if (!fs.existsSync(path.join(DEMO_SITE_DIR, 'v2', 'index.html'))) {
+    throw new Error(`Demo v2 build not found at ${DEMO_SITE_DIR}/v2/index.html`);
+  }
+  const puppeteer = await import('puppeteer');
+  fs.mkdirSync(OUT_IMG_DIR, { recursive: true });
+  const logoWhiteSvg = fs.readFileSync(path.join(OUT_ASSETS_DIR, 'logo-white.svg'), 'utf8');
+  const { server, baseUrl } = await startDemoServer(DEMO_SITE_DIR);
+  const browser = await puppeteer.default.launch({ headless: true });
+
+  try {
+    const page = await browser.newPage();
+    const stagePage = await browser.newPage();
+    await page.setViewport({ width: 1440, height: 920, deviceScaleFactor: 2 });
+    await page.goto(`${baseUrl}/v2/dashboard`, { waitUntil: 'networkidle2' });
+    await page.waitForSelector('nav, aside, .sidebar', { timeout: 20000 });
+
+    async function captureRawShot({ route, locale, theme, width, height, scale, cardMode }) {
+      await page.setViewport({ width, height, deviceScaleFactor: scale });
+      await page.emulateMediaFeatures([
+        { name: 'prefers-reduced-motion', value: 'reduce' },
+        { name: 'prefers-color-scheme', value: theme },
+      ]);
+      await page.evaluate(
+        ({ loc, th }) => {
+          localStorage.setItem('cli-proxy-language', loc);
+          localStorage.setItem('cli-proxy-theme', th);
+          document.documentElement.dataset.theme = th;
+        },
+        { loc: locale, th: theme }
+      );
+      await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle2' });
+      await page.waitForSelector('nav, aside, .sidebar, header', { timeout: 20000 });
+      await page.addStyleTag({
+        content: `
+          *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; caret-color: transparent !important; }
+          #cpamp-v2-demo-badge { display: none !important; }
+          ::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+        `,
+      });
+      if (width >= 1024) {
+        await page.evaluate(() => {
+          const btns = Array.from(
+            document.querySelectorAll('.sidebar button[aria-expanded="false"], aside button[aria-expanded="false"]')
+          );
+          for (const b of btns.slice(0, 3)) b.click();
+        });
+      }
+      if (cardMode) {
+        await page.evaluate(() => {
+          const btns = Array.from(document.querySelectorAll('button'));
+          const cardBtn = btns.find((b) => /^(卡片|Card|Cards)$/i.test((b.textContent || '').trim()));
+          if (cardBtn) cardBtn.click();
+          if (window.innerWidth < 600) {
+            const codexChip = btns.find((b) => /^Codex\s+\d+/i.test((b.textContent || '').trim()));
+            if (codexChip) codexChip.click();
+          }
+        });
+        await new Promise((r) => setTimeout(r, 500));
+      }
+      await new Promise((r) => setTimeout(r, 700));
+      const bg = await page.evaluate((th) => {
+        const b = getComputedStyle(document.body).backgroundColor;
+        return b && b !== 'rgba(0, 0, 0, 0)' ? b : th === 'dark' ? '#0b1120' : '#f8fafc';
+      }, theme);
+      const buf = await page.screenshot({ type: 'png' });
+      return { dataUrl: `data:image/png;base64,${Buffer.from(buf).toString('base64')}`, bg };
+    }
+
+    async function compositeToWebp(html, width, height, scale, outFile) {
+      await stagePage.setViewport({ width, height, deviceScaleFactor: scale });
+      await stagePage.setContent(html, { waitUntil: 'load' });
+      fs.writeFileSync(
+        outFile,
+        await stagePage.screenshot({
+          type: 'webp',
+          quality: 88,
+          omitBackground: true,
+          clip: { x: 0, y: 0, width, height },
+        })
+      );
+    }
+
+    const desktopSpecs = [
+      { key: 'dashboard', route: '/v2/dashboard', cardMode: false },
+      { key: 'monitoring', route: '/v2/monitoring', cardMode: false },
+      { key: 'usage-analytics', route: '/v2/usage-analytics', cardMode: false },
+      { key: 'credential-quota', route: '/v2/accounts', cardMode: true },
+    ];
+
+    for (const loc of [
+      { code: 'en', suffix: '' },
+      { code: 'zh-CN', suffix: '-zh' },
+    ]) {
+      let dashLight;
+      let dashDark;
+      for (const spec of desktopSpecs) {
+        const lightShot = await captureRawShot({
+          route: spec.route,
+          locale: loc.code,
+          theme: 'light',
+          width: 1440,
+          height: 920,
+          scale: 2,
+          cardMode: spec.cardMode,
+        });
+        const darkShot = await captureRawShot({
+          route: spec.route,
+          locale: loc.code,
+          theme: 'dark',
+          width: 1440,
+          height: 920,
+          scale: 2,
+          cardMode: spec.cardMode,
+        });
+        if (spec.key === 'dashboard') {
+          dashLight = lightShot;
+          dashDark = darkShot;
+        }
+        const lPath = path.join(OUT_IMG_DIR, `${spec.key}${loc.suffix}-light.webp`);
+        const dPath = path.join(OUT_IMG_DIR, `${spec.key}${loc.suffix}-dark.webp`);
+        await compositeToWebp(buildWindowStageHtml(lightShot, 'light'), 1288, 880, 2, lPath);
+        await compositeToWebp(buildWindowStageHtml(darkShot, 'dark'), 1288, 880, 2, dPath);
+        fs.copyFileSync(lPath, path.join(OUT_IMG_DIR, `${spec.key}${loc.suffix}.webp`));
+      }
+
+      await compositeToWebp(
+        buildSplitStageHtml(dashLight, dashDark),
+        1288,
+        880,
+        2,
+        path.join(OUT_IMG_DIR, `hero-split${loc.suffix}.webp`)
+      );
+
+      const keysLight = await captureRawShot({
+        route: '/v2/api-keys',
+        locale: loc.code,
+        theme: 'light',
+        width: 1440,
+        height: 920,
+        scale: 2,
+        cardMode: false,
+      });
+      const keysDark = await captureRawShot({
+        route: '/v2/api-keys',
+        locale: loc.code,
+        theme: 'dark',
+        width: 1440,
+        height: 920,
+        scale: 2,
+        cardMode: false,
+      });
+      await compositeToWebp(
+        buildSplitStageHtml(keysLight, keysDark),
+        1288,
+        880,
+        2,
+        path.join(OUT_IMG_DIR, `v2-preview-split${loc.suffix}.webp`)
+      );
+
+      const m1 = await captureRawShot({ route: '/v2/dashboard', locale: loc.code, theme: 'dark', width: 390, height: 844, scale: 3, cardMode: false });
+      const m2 = await captureRawShot({ route: '/v2/monitoring', locale: loc.code, theme: 'light', width: 390, height: 844, scale: 3, cardMode: false });
+      const m3 = await captureRawShot({ route: '/v2/accounts', locale: loc.code, theme: 'dark', width: 390, height: 844, scale: 3, cardMode: true });
+      await compositeToWebp(
+        buildMobileStageHtml([
+          { ...m1, theme: 'dark' },
+          { ...m2, theme: 'light' },
+          { ...m3, theme: 'dark' },
+        ]),
+        1154,
+        850,
+        2,
+        path.join(OUT_IMG_DIR, `mobile${loc.suffix}.webp`)
+      );
+
+      const isZh = loc.code === 'zh-CN';
+      const ogTitleHtml = isZh ? '看清 AI 网关里的<br/>每一次请求' : 'See every AI gateway<br/>request clearly';
+      const ogSub = isZh
+        ? '面向 CLIProxyAPI 的自托管可观测、成本核算与凭证配额控制平面'
+        : 'Self-hosted observability, cost accounting & quota control plane for CLIProxyAPI';
+      const ogPills = isZh
+        ? ['请求级追踪', 'Token 成本核算', '5h / 7d 配额巡检', '100% 本地自托管']
+        : ['Request Tracing', 'Token Cost Ledger', '5h / 7d Quota Health', '100% Self-Hosted'];
+      const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { width: 1200px; height: 630px; overflow: hidden; background: radial-gradient(900px 500px at 85% 15%, rgba(37, 99, 235, 0.34), transparent 60%), radial-gradient(700px 420px at 15% 90%, rgba(16, 185, 129, 0.22), transparent 60%), #070c18; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+        .wrap { width: 1200px; height: 630px; padding: 52px 56px; display: grid; grid-template-columns: 490px 1fr; gap: 38px; align-items: center; }
+        .brand { display: flex; align-items: center; margin-bottom: 26px; }
+        .brand svg { height: 34px; width: auto; }
+        h1 { font-size: ${isZh ? '42px' : '40px'}; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+        p { font-size: 17px; line-height: 1.58; color: #94a3b8; margin-bottom: 28px; }
+        .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+        .pill { padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(148, 163, 184, 0.28); color: #bae6fd; }
+        .preview { width: 630px; height: 468px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(148, 163, 184, 0.28); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55); transform: perspective(1200px) rotateY(-5deg) translateX(10px); background: #0f172a; }
+        .preview img { width: 100%; height: auto; display: block; }
+      </style></head><body><div class="wrap"><div><div class="brand">${logoWhiteSvg}</div><h1>${ogTitleHtml}</h1><p>${ogSub}</p><div class="pills">${ogPills.map((t) => `<span class="pill">${t}</span>`).join('')}</div></div><div class="preview"><img src="${dashDark.dataUrl}" alt="" /></div></div></body></html>`;
+      await stagePage.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
+      await stagePage.setContent(ogHtml, { waitUntil: 'load' });
+      fs.writeFileSync(
+        path.join(OUT_ASSETS_DIR, isZh ? 'og-zh.jpg' : 'og.jpg'),
+        await stagePage.screenshot({ type: 'jpeg', quality: 90, clip: { x: 0, y: 0, width: 1200, height: 630 } })
+      );
+    }
+    console.log('Successfully generated all Retina showcase WebP & OpenGraph assets.');
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
