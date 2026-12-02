@@ -241,8 +241,8 @@
                 <span class="pill-arrow" aria-hidden="true">→</span>
               </a>
               <a class="pill pill-beta" href="#channels">
-                <span class="pill-tag pill-tag-warn">v2 Beta</span>
-                <span>下一代单镜像架构</span>
+                <span class="pill-tag pill-tag-warn">v2.0.0-beta.2</span>
+                <span>v2 公开测试版已发布</span>
                 <span class="pill-arrow" aria-hidden="true">→</span>
               </a>
             </div>
@@ -585,7 +585,7 @@ bash install-cpamp.sh</code></pre>
           <div class="section-head">
             <span class="eyebrow">版本通道</span>
             <h2 id="channels-heading">稳定可靠，也看得见未来</h2>
-            <p>生产环境推荐使用 1.x 稳定版；v2 下一代架构的交互式在线演示与 <code>/next/</code> 预览文档现已开放。</p>
+            <p>生产环境推荐使用 1.x 稳定版；v2 公开测试版（<code>v2.0.0-beta.2</code>）、交互式在线演示与 <code>/next/</code> 文档现已开放。</p>
           </div>
           <div class="channels-stack">
             <article class="channel channel-stable">
@@ -603,12 +603,13 @@ bash install-cpamp.sh</code></pre>
             <article class="channel channel-v2">
               <div class="v2-top">
                 <div class="v2-copy">
-                  <h3>v2 下一代架构预览 <span class="tag tag-brand">预览 · 在线演示已开放</span></h3>
-                  <p>单容器内聚受管 CPA v8 网关、控制与推理双随机安全前缀、创建即实测生效的客户端密钥，以及隔离式插件沙箱。立即体验交互式演示或查阅 <code>/next/</code> 预览文档。</p>
+                  <h3>v2 公开测试版 <span class="tag tag-brand">v2.0.0-beta.2 · 公开测试</span></h3>
+                  <p>单容器内聚受管 CPA v8 网关、宿主机单目录存储、Linux 原生安装包与后台签名自更新；支持从 1.x 只读对账升级，现已支持从 <code>v2.0.0-beta.1</code> 直接在后台一键在线更新。</p>
                   <div class="v2-actions">
-                    <a class="btn btn-primary btn-sm" href="https://cpamp-demo.seakee.dev/v2/">体验 v2 Beta 在线演示</a>
-                    <a class="btn btn-secondary btn-sm" href="https://cpamp-docs.seakee.dev/next/">阅读 v2 Beta 文档</a>
-                    <a href="https://github.com/cpamp-hq/cpamp/releases">全部发布</a>
+                    <a class="btn btn-primary btn-sm" href="https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.0-beta.2">获取 v2.0.0-beta.2</a>
+                    <a class="btn btn-secondary btn-sm" href="https://cpamp-demo.seakee.dev/v2/">体验 v2 Beta 在线演示</a>
+                    <a href="https://cpamp-docs.seakee.dev/next/">v2 文档</a>
+                    <a href="https://cpamp-docs.seakee.dev/next/deployment/agent-playbook.html">AI Agent 部署指南</a>
                   </div>
                 </div>
                 <figure class="shot-stage v2-visual">
@@ -619,11 +620,11 @@ bash install-cpamp.sh</code></pre>
               <div class="v2-grid">
                 <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/deployment/docker.html">
                   <div class="v2-card-head">
-                    <h4>单镜像内聚运行时（<code>full</code> / <code>slim</code>）</h4>
+                    <h4>单镜像内聚运行时与宿主机单目录存储</h4>
                     <span class="v2-card-arrow" aria-hidden="true">→</span>
                   </div>
-                  <p>单一容器、<code>18317</code> 端口与 <code>/data</code> 数据卷统一编排 Ingress、Manager 与受管 CPA v8（<code>full</code> 内置固定版本，<code>slim</code> 按需拉取校验或直连外部网关），支持 UID 隔离与停机排空。</p>
-                  <p>Beta 镜像：<code>seakee/cpamp:beta-full</code> 或 <code>ghcr.io/cpamp-hq/cpamp:beta-full</code>。</p>
+                  <p>单一容器（<code>full</code> 内置固定 CPA <code>v8.0.55</code>，<code>slim</code> 对接外部 CPA <code>&gt;= v8.0.55</code>）与 <code>linux/amd64</code> 原生包开箱即用；可选宿主机单目录 Bind 存储（<code>bin/cpamp-docker-storage.sh</code>）自动预检文件系统与权限。</p>
+                  <p>Beta 镜像：<code>seakee/cpamp:2.0.0-beta.2-full</code> / <code>beta-full</code> 或 <code>ghcr.io/cpamp-hq/cpamp:beta-full</code>。</p>
                 </a>
                 <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/gateway/clients.html">
                   <div class="v2-card-head">
@@ -634,10 +635,10 @@ bash install-cpamp.sh</code></pre>
                 </a>
                 <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/operations/update.html">
                   <div class="v2-card-head">
-                    <h4>三模式引导与只读对账升级</h4>
+                    <h4>后台签名自更新与 1.x 受控升级</h4>
                     <span class="v2-card-arrow" aria-hidden="true">→</span>
                   </div>
-                  <p>覆盖新建托管、纳管既有 CPA v8 与连接外部网关三种安装模式；从 <code>v1.14.x</code> 升级采用原卷只读备份、离线预检、四域对账与浏览器确认闭环，零侵入保障原数据安全。</p>
+                  <p>无需挂载 Docker Socket，后台即可完成官方数字签名校验、自动备份与异常自动回退的一键在线/离线更新；1.x 用户可通过 <code>bin/upgrade-cpamp-v2.sh</code> 完成原卷只读备份、四域对账与可回滚迁移。</p>
                 </a>
                 <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/guide/runtime-model.html">
                   <div class="v2-card-head">

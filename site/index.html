@@ -245,8 +245,8 @@
                 <span class="pill-arrow" aria-hidden="true">→</span>
               </a>
               <a class="pill pill-beta" href="#channels">
-                <span class="pill-tag pill-tag-warn">v2 Beta</span>
-                <span>Next-gen single-image runtime</span>
+                <span class="pill-tag pill-tag-warn">v2.0.0-beta.2</span>
+                <span>v2 Public Beta available</span>
                 <span class="pill-arrow" aria-hidden="true">→</span>
               </a>
             </div>
@@ -589,7 +589,7 @@ bash install-cpamp.sh</code></pre>
           <div class="section-head">
             <span class="eyebrow">Release channels</span>
             <h2 id="channels-heading">Stable today, with the next generation in view</h2>
-            <p>Run 1.x Stable in production today, and explore the next-generation v2 architecture in the interactive live demo and <code>/next/</code> preview docs.</p>
+            <p>Run 1.x Stable in production today, or try the v2 public beta (<code>v2.0.0-beta.2</code>) with the interactive live demo and <code>/next/</code> docs.</p>
           </div>
           <div class="channels-stack">
             <article class="channel channel-stable">
@@ -607,12 +607,13 @@ bash install-cpamp.sh</code></pre>
             <article class="channel channel-v2">
               <div class="v2-top">
                 <div class="v2-copy">
-                  <h3>v2 Architecture Preview <span class="tag tag-brand">Preview · Live Demo</span></h3>
-                  <p>A unified single-container runtime with supervised CPA v8, dual random access prefixes, verified-on-save Client API Keys, and an isolated plugin sandbox. Explore the interactive demo or read the <code>/next/</code> preview docs.</p>
+                  <h3>v2 Public Beta <span class="tag tag-brand">v2.0.0-beta.2 · Public Beta</span></h3>
+                  <p>All-in-one single-container runtime with supervised CPA v8, optional single-directory host bind storage, a Linux Native package, and signed in-app self-updates—including direct one-click updates from <code>v2.0.0-beta.1</code>.</p>
                   <div class="v2-actions">
-                    <a class="btn btn-primary btn-sm" href="https://cpamp-demo.seakee.dev/v2/">Try v2 Beta Live Demo</a>
-                    <a class="btn btn-secondary btn-sm" href="https://cpamp-docs.seakee.dev/next/en/">Read v2 Beta Docs</a>
-                    <a href="https://github.com/cpamp-hq/cpamp/releases">All Releases</a>
+                    <a class="btn btn-primary btn-sm" href="https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.0-beta.2">Get v2.0.0-beta.2</a>
+                    <a class="btn btn-secondary btn-sm" href="https://cpamp-demo.seakee.dev/v2/">Try v2 Beta Live Demo</a>
+                    <a href="https://cpamp-docs.seakee.dev/next/en/">v2 Docs</a>
+                    <a href="https://cpamp-docs.seakee.dev/next/en/deployment/agent-playbook.html">AI Agent Playbook</a>
                   </div>
                 </div>
                 <figure class="shot-stage v2-visual">
@@ -623,11 +624,11 @@ bash install-cpamp.sh</code></pre>
               <div class="v2-grid">
                 <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/en/deployment/docker.html">
                   <div class="v2-card-head">
-                    <h4>Unified Single-Image Runtime (<code>full</code> / <code>slim</code>)</h4>
+                    <h4>Single-Image Runtime &amp; Host Bind Storage</h4>
                     <span class="v2-card-arrow" aria-hidden="true">→</span>
                   </div>
-                  <p>One container, port <code>18317</code>, and <code>/data</code> volume orchestrating Ingress, Manager, and supervised CPA v8 (<code>full</code> bundles a pinned binary; <code>slim</code> fetches with SHA-256 verification or connects externally), with UID isolation and graceful drain.</p>
-                  <p>Beta images: <code>seakee/cpamp:beta-full</code> or <code>ghcr.io/cpamp-hq/cpamp:beta-full</code>.</p>
+                  <p>Single-container images (<code>full</code> bundles CPA <code>v8.0.55</code>; <code>slim</code> connects to external CPA <code>&gt;= v8.0.55</code>) plus a <code>linux/amd64</code> Native package; optional single-directory host bind storage (<code>bin/cpamp-docker-storage.sh</code>) validates filesystem and permissions up front.</p>
+                  <p>Beta images: <code>seakee/cpamp:2.0.0-beta.2-full</code> / <code>beta-full</code> or <code>ghcr.io/cpamp-hq/cpamp:beta-full</code>.</p>
                 </a>
                 <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/en/gateway/clients.html">
                   <div class="v2-card-head">
@@ -638,10 +639,10 @@ bash install-cpamp.sh</code></pre>
                 </a>
                 <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/en/operations/update.html">
                   <div class="v2-card-head">
-                    <h4>3-Mode Onboarding &amp; Reconciled Upgrade</h4>
+                    <h4>Signed In-App Self-Updates &amp; 1.x Migration</h4>
                     <span class="v2-card-arrow" aria-hidden="true">→</span>
                   </div>
-                  <p>Covers New Managed, Adopt Existing CPA v8, and External modes, plus a non-destructive <code>v1.14.x</code> upgrade flow with read-only source backup, offline preflight, 4-domain reconciliation, and browser confirmation.</p>
+                  <p>One-click online or offline self-updates without mounting Docker Socket—verified with official signatures, pre-migration SQLite backups, and automatic rollback; 1.x users migrate safely via <code>bin/upgrade-cpamp-v2.sh</code> with read-only backups and rollback support.</p>
                 </a>
                 <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/en/guide/runtime-model.html">
                   <div class="v2-card-head">
