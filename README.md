@@ -1,14 +1,14 @@
-# CPA Manager Plus — Project Homepage (`cpamp-hq/home`)
+# CPAMP — Project Homepage (`cpamp-hq/home`)
 
 Live site: **<https://cpamp.seakee.dev/>** (English, default) · **<https://cpamp.seakee.dev/zh/>** (Chinese)
 
-Static bilingual project homepage for [CPA Manager Plus](https://github.com/seakee/CPA-Manager-Plus), deployed to GitHub Pages.
+Static bilingual project homepage for [CPAMP](https://github.com/cpamp-hq/cpamp), deployed to GitHub Pages.
 
 ## Design Constraints
 
 - Plain static HTML + CSS (`site/`) with `< 4 KB` zero-dependency progressive enhancement (`site/assets/site.js` for manual light/dark theme toggle, `#deploy` command copy, Hero 4-Tab switcher, and first-visit `/` → `/zh/` locale preference). Degrades cleanly when JavaScript is disabled.
 - Zero external fonts, CDNs, trackers, or analytics SDKs. Light and dark themes follow `prefers-color-scheme` and manual `[data-theme]`.
-- Brand icons and SVGs (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `assets/logo*.svg`) are copied directly from `seakee/CPA-Manager-Plus`.
+- Brand icons and SVGs (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `assets/logo*.svg`) are copied directly from `cpamp-hq/cpamp`.
 - Product showcase screenshots (`assets/img/*.webp`, paired `-light`/`-dark` window frames, diagonal split previews, and 3-phone mobile mockups) and social cards (`assets/og.jpg`, `assets/og-zh.jpg`) are rendered from synthetic demo data via `scripts/capture-showcase.mjs`.
 - Facts on the page (version, features, ports, install commands) must match the current 1.x Stable docs; the version pill and channel cards name the latest stable release explicitly and need updating on each 1.x release.
 
@@ -62,4 +62,4 @@ python3 -m http.server 8080 --directory site
 
 - Documentation: <https://cpamp-docs.seakee.dev/> (`main` = 1.x Stable, `/next/` = v2 Beta)
 - Online Demo: <https://cpamp-demo.seakee.dev/> (`/` = 1.x Stable, `/v2/` = v2 Beta)
-- Product Repository: <https://github.com/seakee/CPA-Manager-Plus>
+- Product Repository: <https://github.com/cpamp-hq/cpamp>

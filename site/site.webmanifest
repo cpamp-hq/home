@@ -1,5 +1,5 @@
 {
-  "name": "CPA Manager Plus",
+  "name": "CPAMP",
   "short_name": "CPAMP",
   "description": "Self-hosted management panel and observability dashboard for CPA / CLIProxyAPI.",
   "start_url": "/",
