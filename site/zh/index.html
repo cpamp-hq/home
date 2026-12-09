@@ -108,7 +108,7 @@
             "applicationCategory": "DeveloperApplication",
             "applicationSubCategory": "AI gateway management and observability",
             "operatingSystem": "Linux, macOS, Windows, Docker",
-            "softwareVersion": "1.14.10",
+            "softwareVersion": "1.14.12",
             "license": "https://opensource.org/licenses/MIT",
             "url": "https://cpamp.seakee.dev/",
             "downloadUrl": "https://github.com/cpamp-hq/cpamp/releases/latest",
@@ -236,12 +236,12 @@
           <div class="hero-inner">
             <div class="pill-row">
               <a class="pill" href="https://github.com/cpamp-hq/cpamp/releases/latest">
-                <span class="pill-tag">v1.14.10</span>
+                <span class="pill-tag">v1.14.12</span>
                 <span>当前稳定版</span>
                 <span class="pill-arrow" aria-hidden="true">→</span>
               </a>
               <a class="pill pill-beta" href="#channels">
-                <span class="pill-tag pill-tag-warn">v2.0.0-beta.2</span>
+                <span class="pill-tag pill-tag-warn">v2.0.0-beta.5</span>
                 <span>v2 公开测试版已发布</span>
                 <span class="pill-arrow" aria-hidden="true">→</span>
               </a>
@@ -270,7 +270,7 @@
                 <button class="hero-tab" role="tab" id="hero-tab-usage" aria-selected="false" aria-controls="hero-panel-usage" tabindex="-1">用量分析</button>
                 <button class="hero-tab" role="tab" id="hero-tab-quotas" aria-selected="false" aria-controls="hero-panel-quotas" tabindex="-1">凭证配额</button>
               </div>
-              <p class="hero-stage-note"><span class="note-dot" aria-hidden="true"></span>界面预览基于 v2 Beta 控制台 · 默认安装通道为 v1.14.10 稳定版</p>
+              <p class="hero-stage-note"><span class="note-dot" aria-hidden="true"></span>界面预览基于 v2 Beta 控制台 · 默认安装通道为 v1.14.12 稳定版</p>
             </div>
             <div class="hero-panels">
               <div class="hero-panel theme-shot" role="tabpanel" id="hero-panel-dashboard" aria-labelledby="hero-tab-dashboard">
@@ -585,13 +585,13 @@ bash install-cpamp.sh</code></pre>
           <div class="section-head">
             <span class="eyebrow">版本通道</span>
             <h2 id="channels-heading">稳定可靠，也看得见未来</h2>
-            <p>生产环境推荐使用 1.x 稳定版；v2 公开测试版（<code>v2.0.0-beta.2</code>）、交互式在线演示与 <code>/next/</code> 文档现已开放。</p>
+            <p>生产环境推荐使用 1.x 稳定版；v2 公开测试版（<code>v2.0.0-beta.5</code>）、交互式在线演示与 <code>/next/</code> 文档现已开放。</p>
           </div>
           <div class="channels-stack">
             <article class="channel channel-stable">
               <div class="channel-stable-copy">
                 <h3>1.x 稳定版 <span class="tag tag-ok">Stable</span></h3>
-                <p>当前推荐用于生产的版本，最新为 v1.14.10。支持轻量面板与完整模式。使用 Docker 安装时，请执行 <code>docker pull seakee/cpa-manager-plus:latest</code>。</p>
+                <p>当前推荐用于生产的版本，最新为 v1.14.12。支持轻量面板与完整模式。使用 Docker 安装时，请执行 <code>docker pull seakee/cpa-manager-plus:latest</code>。</p>
               </div>
               <div class="path-links">
                 <a class="text-link" href="https://cpamp-docs.seakee.dev/">1.x 文档</a>
@@ -603,10 +603,10 @@ bash install-cpamp.sh</code></pre>
             <article class="channel channel-v2">
               <div class="v2-top">
                 <div class="v2-copy">
-                  <h3>v2 公开测试版 <span class="tag tag-brand">v2.0.0-beta.2 · 公开测试</span></h3>
-                  <p>单容器内聚受管 CPA v8 网关、宿主机单目录存储、Linux 原生安装包与后台签名自更新；支持从 1.x 只读对账升级，现已支持从 <code>v2.0.0-beta.1</code> 直接在后台一键在线更新。</p>
+                  <h3>v2 公开测试版 <span class="tag tag-brand">v2.0.0-beta.5 · 公开测试</span></h3>
+                  <p>单容器内聚受管 CPA v8 网关、宿主机单目录存储、双架构 Linux 原生安装包与后台签名自更新；支持从 1.x 只读对账升级，并支持从 <code>v2.0.0-beta.1</code>–<code>beta.4</code> 直接在后台一键在线更新。</p>
                   <div class="v2-actions">
-                    <a class="btn btn-primary btn-sm" href="https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.0-beta.2">获取 v2.0.0-beta.2</a>
+                    <a class="btn btn-primary btn-sm" href="https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.0-beta.5">获取 v2.0.0-beta.5</a>
                     <a class="btn btn-secondary btn-sm" href="https://cpamp-demo.seakee.dev/v2/">体验 v2 Beta 在线演示</a>
                     <a href="https://cpamp-docs.seakee.dev/next/">v2 文档</a>
                     <a href="https://cpamp-docs.seakee.dev/next/deployment/agent-playbook.html">AI Agent 部署指南</a>
@@ -623,8 +623,8 @@ bash install-cpamp.sh</code></pre>
                     <h4>单镜像内聚运行时与宿主机单目录存储</h4>
                     <span class="v2-card-arrow" aria-hidden="true">→</span>
                   </div>
-                  <p>单一容器（<code>full</code> 内置固定 CPA <code>v8.0.55</code>，<code>slim</code> 对接外部 CPA <code>&gt;= v8.0.55</code>）与 <code>linux/amd64</code> 原生包开箱即用；可选宿主机单目录 Bind 存储（<code>bin/cpamp-docker-storage.sh</code>）自动预检文件系统与权限。</p>
-                  <p>Beta 镜像：<code>seakee/cpamp:2.0.0-beta.2-full</code> / <code>beta-full</code> 或 <code>ghcr.io/cpamp-hq/cpamp:beta-full</code>。</p>
+                  <p>单一容器（<code>full</code> 内置固定 CPA <code>v8.1.12</code>，<code>slim</code> 对接外部 CPA <code>&gt;= v8.0.55</code>）与 <code>linux/amd64</code> / <code>linux/arm64</code> 原生包开箱即用；可选宿主机单目录 Bind 存储（<code>bin/cpamp-docker-storage.sh</code>）自动预检文件系统与权限。</p>
+                  <p>Beta 镜像：<code>seakee/cpamp:2.0.0-beta.5-full</code> / <code>beta-full</code> 或 <code>ghcr.io/cpamp-hq/cpamp:beta-full</code>。</p>
                 </a>
                 <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/gateway/clients.html">
                   <div class="v2-card-head">
