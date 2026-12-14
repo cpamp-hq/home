@@ -36,6 +36,7 @@ Static bilingual project homepage for [CPAMP](https://github.com/cpamp-hq/cpamp)
     │   ├── logo.svg
     │   ├── og-zh.jpg              # Chinese social preview card (1200×630)
     │   ├── og.jpg                 # English social preview card (1200×630)
+    │   ├── pwa-icon.svg           # Standard-proportion brand mark for Web App Manifest
     │   ├── site.js                # <4 KB zero-telemetry progressive enhancement
     │   └── styles.css
     ├── en/
