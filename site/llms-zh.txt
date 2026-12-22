@@ -1,0 +1,78 @@
+# CPAMP
+
+> CPAMP 是面向 CPA / CLIProxyAPI v8 的自托管 AI 网关可观测、Token 成本分析与运维控制平面：本地 SQLite 请求轨迹、Token 支出归因与零提示词存储。
+
+CPAMP 是 CPA / CLIProxyAPI 的开源（MIT）配套管理面板。模型路由与上游认证始终由 CPA / CLIProxyAPI 在 `:8317` 完成；CPAMP 不充当模型网关，绝不捕获任何提示词内容，请求历史、定价与配额健康状态全部保存在本地文件中。无需注册账号，不包含遥测 SDK。
+
+## 产品能力
+
+- **请求监控与失败诊断**：自动采集 CPA 用量队列并持久化到本地 SQLite，按模型、账号或调用方 API Key 检索实时请求，查看状态码、首字与总耗时、Token 明细及缓存命中率。仅记录脱敏失败摘要，绝不向外暴露原始错误响应体；请求历史支持标准 JSONL 归档导出与跨机迁移导入。
+- **成本与用量分析**：按模型、Provider、凭证、调用方 API Key、项目、渠道与时间范围拆解 Token 消耗与预估费用，精细区分输入、输出、推理思考（Reasoning）与缓存 Token，支持服务等级（Service Tier）倍率与长上下文阶梯计费。
+- **配额可视、渠道健康与故障恢复**：实时配额窗口与重置预测、定时健康巡检、可配置的限流冷却策略与到点自动恢复，以及保留历史关联的认证异常处理队列。
+- **网关管理**：Provider、模型别名、优先级、插件、日志与系统配置；AES-GCM 加密的客户端 API Key；官方插件商店与宿主桥；以 models.dev 为主源的价格同步（回退 LiteLLM / OpenRouter，支持本地覆盖）；多平台部署。
+- **桌面端与移动端一致体验**：响应式控制台，统一适配浅色与深色主题，通过局域网或私有反向代理直连同一自托管地址。
+
+## 版本通道
+
+- **1.x 稳定版** — 最新为 `v1.14.14`，当前推荐用于生产，支持轻量面板与完整模式。Docker 镜像：`docker pull seakee/cpa-manager-plus:latest`。下载：https://github.com/cpamp-hq/cpamp/releases/latest
+- **v2 发布候选版** — `v2.0.0-rc.2`。单容器内聚受管 CPA v8 网关、可选宿主机单目录 Bind 存储、Linux / macOS / Windows 六平台原生安装包（`amd64` / `arm64`）与后台签名自更新。候选版镜像：`seakee/cpamp:2.0.0-rc.2-full` 或 `ghcr.io/cpamp-hq/cpamp:2.0.0-rc.2-full`。发布页：https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.0-rc.2
+
+### v2 发布候选版亮点
+
+- **单镜像内聚运行时与宿主机单目录存储**：`full` 内置固定 CPA `v8.1.29`，`slim` 对接外部 CPA `>= v8.0.55`；可选宿主机单目录 Bind 存储（`bin/cpamp-docker-storage.sh`）自动预检文件系统与权限。
+- **双随机前缀与默认阻断网关**：默认生成相互独立的 16 位随机控制前缀与推理前缀；无前缀根路径、`/v1/*` 与 `/management.html` 默认严格阻断，同时完整直通 OpenAI、Claude、Gemini、Codex 与 WebSocket。
+- **后台签名自更新与 1.x 受控升级**：无需挂载 Docker Socket，后台即可完成官方数字签名校验、自动备份与异常自动回退的一键在线/离线更新；1.x 用户可通过 `bin/upgrade-cpamp-v2.sh` 完成原卷只读备份与可回滚迁移。
+- **实测生效密钥与隔离插件沙箱**：客户端 API Key 保存即完成加密落盘、网关下发与真实鉴权探测，支持 128+ 多密钥扩展与末把有效密钥保护；前端插件运行于独立不透明源 CSP 沙箱与 Fetch 隔离边界。
+
+## 部署方式
+
+### 轻量面板
+
+替换 CPA 在 `:8317/management.html` 托管的管理界面，不增加进程、端口或数据库，使用 CPA Management Key 登录。在 CPA `config.yaml` 中添加：
+
+```yaml
+remote-management:
+  disable-control-panel: false
+  panel-github-repository: 'https://github.com/cpamp-hq/cpamp'
+```
+
+安装指南：https://cpamp-docs.seakee.dev/deployment/cpa-panel.html
+
+### 完整模式（推荐）
+
+运行 Manager Server（`:18317/management.html`），提供持久化请求历史、成本分析、服务端巡检、健康检查与自动化；可通过 Docker 或原生包部署，安装向导可同时部署 CPA。
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/cpamp-hq/cpamp/main/bin/install-cpamp.sh
+bash install-cpamp.sh
+```
+
+安装指南：https://cpamp-docs.seakee.dev/deployment/installer.html · Docker 部署：https://cpamp-docs.seakee.dev/deployment/docker.html · 如何选择：https://cpamp-docs.seakee.dev/guide/choosing-a-panel.html
+
+## 隐私与自托管保证
+
+- 请求历史、Manager 配置、配额健康状态与模型价格全部保存在你自己机器上的本地文件中。
+- 请求历史持久化在本地 SQLite；绝不捕获任何提示词内容。
+- 客户端 API Key 采用 AES-GCM 加密，CPA Management Key 用本地 `data.key` 加密，备份时请一起保存数据目录。
+- 失败证据脱敏：只展示脱敏摘要，不暴露原始失败响应体。
+- 没有云端账号，无需注册，不包含遥测 SDK。MIT 许可证开源，全部源码公开、可审计、可二次开发。
+- **授权使用边界**：CPAMP 仅面向管理自有授权网关实例与 Provider 凭证的运维人员，绝不托管、转售或代理第三方模型流量。
+
+## 支持的 Provider
+
+CPA 支持的模型服务均可管理 —— Codex、Claude、Gemini、Vertex、xAI、Devin、Muse / Meta 以及 OpenAI 兼容服务。最新列表见 Provider 支持矩阵：https://cpamp-docs.seakee.dev/next/manual/ai-providers.html。配额窗口追踪、冷却策略与定时健康检查适用于具备可观测配额或健康信号的渠道。
+
+## 链接
+
+- 中文官网：https://cpamp.seakee.dev/zh/
+- 英文官网：https://cpamp.seakee.dev/
+- 英文 AI 概览：https://cpamp.seakee.dev/llms.txt
+- 完整技术概览：https://cpamp.seakee.dev/llms-full.txt
+- Agent Skills 发现索引：https://cpamp.seakee.dev/.well-known/agent-skills/index.json
+- 1.x 稳定版文档：https://cpamp-docs.seakee.dev/
+- 文档 AI 索引：https://cpamp-docs.seakee.dev/llms.txt
+- v2 部署 Agent 手册：https://cpamp-docs.seakee.dev/next/agent-deploy-v2.en.md
+- 源码仓库：https://github.com/cpamp-hq/cpamp
+- Docker Hub：https://hub.docker.com/r/seakee/cpamp
+- 作者 / 实体索引：https://seakee.dev/llms.txt
+- 在线演示（v2 发布候选版）：https://cpamp-demo.seakee.dev/v2/

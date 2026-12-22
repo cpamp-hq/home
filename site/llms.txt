@@ -1,0 +1,78 @@
+# CPAMP
+
+> CPAMP is a self-hosted AI gateway observability, token cost analytics, and operations control plane for CPA / CLIProxyAPI v8: local SQLite request tracing, token spend attribution, and zero prompt storage.
+
+CPAMP is an open-source (MIT) companion panel for CPA / CLIProxyAPI. Model routing and upstream auth always run in CPA / CLIProxyAPI on port `:8317`; CPAMP never acts as a model proxy, captures zero prompt content, and keeps every byte of request history, pricing, and quota health state in local files. There is no sign-up and no telemetry SDK.
+
+## Product
+
+- **Request monitoring & failure diagnosis**: ingest the CPA usage queue into local SQLite, filter by model, credential or caller API key, and inspect status codes, TTFT, total latency, token breakdown and cache hit rate. Only redacted failure summaries are stored; raw error bodies never leave the host. Request history exports and imports as standard JSONL.
+- **Cost & usage analytics**: slice tokens and estimated spend across model, provider, credential, caller API key, project, channel and time window; input / output / reasoning / cached tokens are separated, with service-tier multipliers and long-context pricing tiers.
+- **Quota visibility, provider health & recovery**: live quota windows and reset forecasts, scheduled health checks, configurable rate-limit cooldown policies with timed recovery, and an auth-failure review queue that keeps historical attribution.
+- **Gateway management**: providers, model aliases, priorities, plugins, logs and system settings; AES-GCM encrypted Client API Keys; CPAMP Plugins Store with Host Bridge; models.dev-first price sync with LiteLLM / OpenRouter fallbacks and local overrides; multi-platform deployment.
+- **Desktop & mobile**: responsive console with light and dark themes, served from the same self-hosted URL over LAN or a private reverse proxy.
+
+## Release channels
+
+- **1.x Stable** — latest release `v1.14.14`, recommended for production. Supports Lightweight Panel and Full Mode. Docker image: `docker pull seakee/cpa-manager-plus:latest`. Download: https://github.com/cpamp-hq/cpamp/releases/latest
+- **v2 Release Candidate** — `v2.0.0-rc.2`. All-in-one single-container runtime with supervised CPA v8, optional single-directory host bind storage, six-platform Linux / macOS / Windows Native packages (`amd64` / `arm64`), and signed in-app self-updates. Candidate images: `seakee/cpamp:2.0.0-rc.2-full` or `ghcr.io/cpamp-hq/cpamp:2.0.0-rc.2-full`. Release: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.0-rc.2
+
+### v2 Release Candidate highlights
+
+- **Single-image runtime & host bind storage**: `full` bundles CPA `v8.1.29`; `slim` connects to an external CPA `>= v8.0.55`. Optional single-directory host bind storage (`bin/cpamp-docker-storage.sh`) validates filesystem and permissions up front.
+- **Dual random prefixes & fail-closed ingress**: independent 16-character random control and inference prefixes by default; unprefixed `/`, `/v1/*`, and `/management.html` fail closed while native OpenAI, Claude, Gemini, Codex, and WebSocket routes pass through.
+- **Signed in-app self-updates & 1.x migration**: one-click online or offline self-updates without mounting the Docker socket, verified with official signatures, pre-migration SQLite backups, and automatic rollback; 1.x users migrate via `bin/upgrade-cpamp-v2.sh` with read-only backups and rollback support.
+- **Verified client keys & isolated plugin sandbox**: Client API Keys encrypt, sync, and verify live gateway auth on save, with 128+ key scale and last-key lockout protection; UI plugins run inside an opaque-origin CSP sandbox with Fetch metadata guards.
+
+## Deployment modes
+
+### Lightweight Panel
+
+Replaces the management UI that CPA serves at `:8317/management.html` and adds no services, ports or databases. Sign in with the CPA Management Key. Add to CPA `config.yaml`:
+
+```yaml
+remote-management:
+  disable-control-panel: false
+  panel-github-repository: 'https://github.com/cpamp-hq/cpamp'
+```
+
+Guide: https://cpamp-docs.seakee.dev/en/deployment/cpa-panel.html
+
+### Full Mode (recommended)
+
+Runs Manager Server at `:18317/management.html` for persistent request history, cost analytics, server-side inspection, health checks and automation. Deploy with Docker or a native package; the installer can deploy CPA too.
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/cpamp-hq/cpamp/main/bin/install-cpamp.sh
+bash install-cpamp.sh
+```
+
+Installer: https://cpamp-docs.seakee.dev/en/deployment/installer.html · Docker: https://cpamp-docs.seakee.dev/en/deployment/docker.html · Choosing a panel: https://cpamp-docs.seakee.dev/en/guide/choosing-a-panel.html
+
+## Privacy & self-hosting guarantees
+
+- Request history, Manager settings, quota health state and model prices live in local files on your machine.
+- Request history persists in local SQLite on your own disk; prompt content is never captured.
+- Client API Keys use AES-GCM encryption; the CPA Management Key is encrypted with a local `data.key`. Back up the local data directory together.
+- Failure evidence is redacted: only redacted summaries, never raw failure bodies.
+- No cloud account, no sign-up, no telemetry SDK. MIT licensed; all source is public, auditable and forkable.
+- **Authorized use boundary**: CPAMP is intended solely for operators managing their own authorized gateway instances and provider credentials; it never hosts, resells, or proxies third-party model traffic.
+
+## Supported providers
+
+Everything CPA supports — Codex, Claude, Gemini, Vertex, xAI, Devin, Muse / Meta, and OpenAI-compatible providers. See the provider support matrix: https://cpamp-docs.seakee.dev/next/en/manual/ai-providers.html. Quota window tracking, cooldown policies and scheduled health checks apply to providers with observable quota or health signals.
+
+## Links
+
+- Homepage (English): https://cpamp.seakee.dev/
+- Homepage (Chinese): https://cpamp.seakee.dev/zh/
+- Chinese overview: https://cpamp.seakee.dev/llms-zh.txt
+- Full technical overview: https://cpamp.seakee.dev/llms-full.txt
+- Agent Skills discovery: https://cpamp.seakee.dev/.well-known/agent-skills/index.json
+- Documentation (1.x Stable): https://cpamp-docs.seakee.dev/en/
+- Documentation AI index: https://cpamp-docs.seakee.dev/llms.txt
+- v2 Agent Playbook: https://cpamp-docs.seakee.dev/next/agent-deploy-v2.en.md
+- Source repository: https://github.com/cpamp-hq/cpamp
+- Docker Hub: https://hub.docker.com/r/seakee/cpamp
+- Author / entity index: https://seakee.dev/llms.txt
+- Live demo (v2 Release Candidate): https://cpamp-demo.seakee.dev/v2/
