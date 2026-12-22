@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CPAMP：CLIProxyAPI 管理面板与 AI 网关可观测性</title>
-    <meta name="description" content="面向 CPA / CLIProxyAPI v8 的自托管 AI 网关可观测、Token 成本分析与运维控制平面：SQLite 请求追踪、脱敏失败诊断、models.dev 优先成本归因、加密客户端密钥与零提示词捕获。" />
+    <meta name="description" content="CPAMP v2.0.0：面向 CPA / CLIProxyAPI v8 的自托管 AI 网关可观测、Token 成本分析与运维控制平面。单镜像内置受管 CPA v8.1.29，支持 SQLite 请求追踪、脱敏失败诊断、models.dev 优先成本归因、加密客户端密钥与零提示词捕获。" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Seakee" />
     <meta name="theme-color" content="#005cff" />
@@ -18,7 +18,7 @@
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:title" content="CPAMP — 看清 AI 网关里的每一次请求" />
-    <meta property="og:description" content="面向 CPA / CLIProxyAPI v8 的自托管 AI 网关可观测、Token 成本分析与运维控制平面：SQLite 请求追踪、脱敏失败诊断、models.dev 优先成本归因、加密客户端密钥与零提示词捕获。" />
+    <meta property="og:description" content="CPAMP v2.0.0：面向 CPA / CLIProxyAPI v8 的自托管 AI 网关可观测、Token 成本分析与运维控制平面。单镜像内置受管 CPA v8.1.29，支持 SQLite 请求追踪、脱敏失败诊断、models.dev 优先成本归因、加密客户端密钥与零提示词捕获。" />
     <meta property="og:url" content="https://cpamp.seakee.dev/zh/" />
     <meta property="og:image" content="https://cpamp.seakee.dev/assets/og-zh.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -26,7 +26,7 @@
     <meta property="og:image:alt" content="CPAMP 仪表盘：请求、成本、成功率与流量趋势" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CPAMP — 看清 AI 网关里的每一次请求" />
-    <meta name="twitter:description" content="面向 CPA / CLIProxyAPI v8 的自托管 AI 网关可观测、Token 成本分析与运维控制平面：SQLite 请求追踪、脱敏失败诊断、models.dev 优先成本归因、加密客户端密钥与零提示词捕获。" />
+    <meta name="twitter:description" content="CPAMP v2.0.0：面向 CPA / CLIProxyAPI v8 的自托管 AI 网关可观测、Token 成本分析与运维控制平面。单镜像内置受管 CPA v8.1.29，支持 SQLite 请求追踪、脱敏失败诊断、models.dev 优先成本归因、加密客户端密钥与零提示词捕获。" />
     <meta name="twitter:image" content="https://cpamp.seakee.dev/assets/og-zh.jpg" />
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" sizes="32x32" />
@@ -93,7 +93,7 @@
             "@id": "https://cpamp.seakee.dev/zh/#webpage",
             "url": "https://cpamp.seakee.dev/zh/",
             "name": "CPAMP：CLIProxyAPI 管理面板与 AI 网关可观测性",
-            "description": "面向 CPA / CLIProxyAPI v8 的自托管 AI 网关可观测、Token 成本分析与运维控制平面：SQLite 请求追踪、脱敏失败诊断、models.dev 优先成本归因、加密客户端密钥与零提示词捕获。",
+            "description": "CPAMP v2.0.0：面向 CPA / CLIProxyAPI v8 的自托管 AI 网关可观测、Token 成本分析与运维控制平面。单镜像内置受管 CPA v8.1.29，支持 SQLite 请求追踪、脱敏失败诊断、models.dev 优先成本归因、加密客户端密钥与零提示词捕获。",
             "inLanguage": "zh-CN",
             "isPartOf": {
               "@id": "https://cpamp.seakee.dev/#website"
@@ -107,11 +107,11 @@
             "@type": "SoftwareApplication",
             "@id": "https://cpamp.seakee.dev/#software",
             "name": "CPAMP",
-            "description": "面向 CPA / CLIProxyAPI v8 的自托管 AI 网关可观测、Token 成本分析与运维控制平面：SQLite 请求追踪、脱敏失败诊断、models.dev 优先成本归因、加密客户端密钥与零提示词捕获。",
+            "description": "CPAMP v2.0.0：面向 CPA / CLIProxyAPI v8 的自托管 AI 网关可观测、Token 成本分析与运维控制平面。单镜像内置受管 CPA v8.1.29，支持 SQLite 请求追踪、脱敏失败诊断、models.dev 优先成本归因、加密客户端密钥与零提示词捕获。",
             "applicationCategory": "DeveloperApplication",
             "applicationSubCategory": "AI gateway management and observability",
             "operatingSystem": "Linux, macOS, Windows, Docker",
-            "softwareVersion": "1.14.14",
+            "softwareVersion": "2.0.0",
             "license": "https://opensource.org/licenses/MIT",
             "url": "https://cpamp.seakee.dev/",
             "downloadUrl": "https://github.com/cpamp-hq/cpamp/releases/latest",
@@ -166,7 +166,7 @@
                 "name": "轻量面板和完整模式有什么区别？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "轻量面板替换 CPA 在 :8317/management.html 托管的管理界面，不增加任何服务或数据库。完整模式运行 Manager Server（:18317/management.html），提供持久化请求历史、成本分析、服务端巡检与健康检查。"
+                  "text": "轻量面板替换 CPA 在 :8317/management.html 托管的管理界面，不增加任何服务或数据库。完整模式在 :18317 上以独立随机控制与推理前缀运行 Manager Server（无前缀 /management.html 返回 404），提供持久化请求历史、成本分析、服务端巡检与健康检查。"
                 }
               },
               {
@@ -182,7 +182,7 @@
                 "name": "支持哪些 Provider？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "CPA 支持的模型服务均可管理，最新列表见文档：https://cpamp-docs.seakee.dev/next/manual/ai-providers.html。配额窗口追踪、冷却策略与定时健康检查适用于具备可观测配额或健康信号的渠道。"
+                  "text": "CPA 支持的模型服务均可管理，最新列表见文档：https://cpamp-docs.seakee.dev/manual/ai-providers.html。配额窗口追踪、冷却策略与定时健康检查适用于具备可观测配额或健康信号的渠道。"
                 }
               },
               {
@@ -235,7 +235,7 @@
           <a class="nav-anchor" href="#deploy">部署</a>
           <a class="nav-anchor" href="#channels">版本</a>
           <a href="https://cpamp-docs.seakee.dev/">文档</a>
-          <a href="https://cpamp-demo.seakee.dev/v2/">在线演示</a>
+          <a href="https://cpamp-demo.seakee.dev/">在线演示</a>
         </nav>
         <div class="header-actions">
           <button class="theme-toggle" type="button" aria-label="切换深浅主题" aria-pressed="false">
@@ -256,13 +256,13 @@
           <div class="hero-inner">
             <div class="pill-row">
               <a class="pill" href="https://github.com/cpamp-hq/cpamp/releases/latest">
-                <span class="pill-tag">v1.14.14</span>
+                <span class="pill-tag">v2.0.0</span>
                 <span>当前稳定版</span>
                 <span class="pill-arrow" aria-hidden="true">→</span>
               </a>
               <a class="pill pill-beta" href="#channels">
-                <span class="pill-tag pill-tag-warn">v2.0.0-rc.2</span>
-                <span>v2 发布候选版已发布</span>
+                <span class="pill-tag">1.x 维护线</span>
+                <span>旧版维护通道</span>
                 <span class="pill-arrow" aria-hidden="true">→</span>
               </a>
             </div>
@@ -272,7 +272,7 @@
             </p>
             <div class="cta-row">
               <a class="btn btn-primary" href="https://cpamp-docs.seakee.dev/guide/getting-started.html">快速开始</a>
-              <a class="btn btn-secondary" href="https://cpamp-demo.seakee.dev/v2/">打开在线演示</a>
+              <a class="btn btn-secondary" href="https://cpamp-demo.seakee.dev/">打开在线演示</a>
             </div>
             <ul class="trust-row">
               <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>完全自托管</li>
@@ -290,7 +290,7 @@
                 <button class="hero-tab" role="tab" id="hero-tab-usage" aria-selected="false" aria-controls="hero-panel-usage" tabindex="-1">用量分析</button>
                 <button class="hero-tab" role="tab" id="hero-tab-quotas" aria-selected="false" aria-controls="hero-panel-quotas" tabindex="-1">凭证配额</button>
               </div>
-              <p class="hero-stage-note"><span class="note-dot" aria-hidden="true"></span>界面预览基于 v2 发布候选版控制台 · 默认安装通道为 v1.14.14 稳定版</p>
+              <p class="hero-stage-note"><span class="note-dot" aria-hidden="true"></span>界面预览基于 v2.0.0 控制台 · 默认安装通道为 v2.0.0 稳定版</p>
             </div>
             <div class="hero-panels">
               <div class="hero-panel theme-shot" role="tabpanel" id="hero-panel-dashboard" aria-labelledby="hero-tab-dashboard">
@@ -415,7 +415,7 @@
                 <li>仅记录脱敏失败摘要，绝不向外暴露原始错误响应体</li>
                 <li>请求历史支持 JSONL 归档导出与跨机迁移导入</li>
               </ul>
-              <a class="text-link" href="https://cpamp-demo.seakee.dev/v2/monitoring">体验请求监控演示</a>
+              <a class="text-link" href="https://cpamp-demo.seakee.dev/monitoring">体验请求监控演示</a>
             </div>
             <figure class="shot-stage theme-shot">
               <img class="shot-light" src="/assets/img/monitoring-zh-light.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="浅色模式请求监控页面：实时请求列表、状态、延迟与失败诊断" />
@@ -433,7 +433,7 @@
                 <li>支持服务等级（Service Tier）倍率与长上下文阶梯计费</li>
                 <li>以 models.dev 为主源同步定价，回退 LiteLLM / OpenRouter 并支持本地覆盖</li>
               </ul>
-              <a class="text-link" href="https://cpamp-demo.seakee.dev/v2/usage-analytics">体验用量分析演示</a>
+              <a class="text-link" href="https://cpamp-demo.seakee.dev/usage-analytics">体验用量分析演示</a>
             </div>
             <figure class="shot-stage theme-shot">
               <img class="shot-light" src="/assets/img/usage-analytics-zh-light.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="浅色模式用量分析页面：按模型和账号拆解 Token 与成本" />
@@ -451,7 +451,7 @@
                 <li>可配置的限流冷却策略，到点自动恢复</li>
                 <li>认证异常自动归集至处理队列，保留历史关联</li>
               </ul>
-              <a class="text-link" href="https://cpamp-demo.seakee.dev/v2/accounts">体验凭证管理演示</a>
+              <a class="text-link" href="https://cpamp-demo.seakee.dev/accounts">体验凭证管理演示</a>
             </div>
             <figure class="shot-stage theme-shot">
               <img class="shot-light" src="/assets/img/credential-quota-zh-light.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="浅色模式凭证配额页面：配额窗口、用量、预测与重置证据" />
@@ -515,7 +515,7 @@
                 <li>为触屏交互优化的监控、分析与凭证管理视图</li>
                 <li>通过局域网或私有反向代理直连同一自托管地址</li>
               </ul>
-              <a class="text-link" href="https://cpamp-demo.seakee.dev/v2/">打开在线演示体验</a>
+              <a class="text-link" href="https://cpamp-demo.seakee.dev/">打开在线演示体验</a>
             </div>
             <figure class="shot-stage">
               <img src="/assets/img/mobile-zh.webp" width="2308" height="1700" loading="lazy" decoding="async" alt="CPAMP 移动端三屏体验：深色仪表盘、浅色请求监控与深色凭证配额" />
@@ -527,12 +527,69 @@
       <section class="section" id="deploy" aria-labelledby="deploy-heading">
         <div class="container">
           <div class="section-head">
-            <span class="eyebrow">两种方式，按需选择</span>
-            <h2 id="deploy-heading">从一行配置开始，需要时再升级</h2>
-            <p>已有 CPA、只想升级管理界面，选择轻量面板；需要持久化请求历史、成本核算与定时健康巡检，选择完整模式。</p>
+            <span class="eyebrow">三种方式，按需选择</span>
+            <h2 id="deploy-heading">生产用单镜像，或仅一行配置接入 CPA</h2>
+            <p>直接使用 v2.0.0 单镜像运行时、把 CPAMP 接到已有 CPA 旁路观测，或保留零额外服务的轻量面板。</p>
           </div>
 
           <div class="paths">
+            <article class="path featured">
+              <div class="path-top">
+                <h3>单镜像运行时</h3>
+                <span class="tag tag-brand">v2.0.0 推荐</span>
+              </div>
+              <p class="path-for">单容器内同时运行 CPAMP 与受管的 CPA <code>v8.1.29</code>，使用单个 <code>/data</code> 卷与双随机访问前缀。</p>
+              <dl class="meta-list">
+                <dt>入口</dt>
+                <dd>控制前缀下的控制台 · 端口 <code>:18317</code></dd>
+                <dt>镜像</dt>
+                <dd>固定版本 <code>seakee/cpamp:2.0.0</code>（<code>slim</code>）与 <code>:2.0.0-full</code>（<code>full</code>，内置 CPA <code>v8.1.29</code>）；滚动标签 <code>:latest</code> / <code>:slim</code> / <code>:2</code> / <code>:2.0</code> 跟随 <code>slim</code>，<code>:full</code> 跟随 <code>full</code>（<code>ghcr.io/cpamp-hq/cpamp</code> 发布相同标签）</dd>
+              </dl>
+              <div class="terminal">
+                <div class="terminal-bar"><span>bash</span><span>docker run</span></div>
+                <pre><code>docker run -d --name cpamp \
+  -p 18317:18317 -v cpamp-data:/data \
+  --restart unless-stopped \
+  --stop-timeout 150 \
+  -e CPAMP_PUBLIC_ORIGIN='https://cpamp.example.com' \
+  seakee/cpamp:2.0.0-full
+docker exec -u 10002:10002 cpamp cpamp initialize</code></pre>
+              </div>
+              <div class="path-links">
+                <a class="text-link" href="https://cpamp-docs.seakee.dev/deployment/docker.html">v2 Docker 部署指南</a>
+                <a href="https://cpamp-docs.seakee.dev/operations/update.html">从 1.x 升级</a>
+                <a href="https://cpamp-docs.seakee.dev/deployment/native.html">原生安装包</a>
+              </div>
+            </article>
+
+            <article class="path">
+              <div class="path-top">
+                <h3>接入已有 CPA</h3>
+                <span class="tag tag-ok">保留现有网关</span>
+              </div>
+              <p class="path-for">把 CPAMP 接到已在运行的 CPA <code>v8</code>；模型路由仍由 CPA 完成，CPAMP 只补充历史、成本分析与健康巡检。</p>
+              <dl class="meta-list">
+                <dt>入口</dt>
+                <dd>随机控制前缀控制台 · 端口 <code>:18317</code>（模型流量直连外部 CPA）</dd>
+                <dt>镜像</dt>
+                <dd>固定版本 <code>seakee/cpamp:2.0.0</code>（<code>slim</code>）或 <code>ghcr.io/cpamp-hq/cpamp:2.0.0</code>；滚动标签 <code>:latest</code> / <code>:slim</code> / <code>:2</code> / <code>:2.0</code> 跟随 <code>slim</code></dd>
+              </dl>
+              <div class="terminal">
+                <div class="terminal-bar"><span>bash</span><span>docker run</span></div>
+                <pre><code>docker run -d --name cpamp \
+  -p 18317:18317 -v cpamp-data:/data \
+  --restart unless-stopped \
+  --stop-timeout 150 \
+  -e CPAMP_PUBLIC_ORIGIN='https://cpamp.example.com' \
+  seakee/cpamp:2.0.0
+docker exec -u 10002:10002 cpamp cpamp initialize</code></pre>
+              </div>
+              <div class="path-links">
+                <a class="text-link" href="https://cpamp-docs.seakee.dev/deployment/docker.html">Docker 部署指南</a>
+                <a href="https://cpamp-docs.seakee.dev/deployment/host-bind-storage.html">宿主机单目录存储</a>
+              </div>
+            </article>
+
             <article class="path">
               <div class="path-top">
                 <h3>轻量面板</h3>
@@ -555,30 +612,10 @@
                 <a class="text-link" href="https://cpamp-docs.seakee.dev/deployment/cpa-panel.html">轻量面板安装指南</a>
               </div>
             </article>
+          </div>
 
-            <article class="path featured">
-              <div class="path-top">
-                <h3>完整模式</h3>
-                <span class="tag tag-brand">推荐</span>
-              </div>
-              <p class="path-for">运行 Manager Server，解锁请求历史、成本分析、服务端巡检与自动化。</p>
-              <dl class="meta-list">
-                <dt>入口</dt>
-                <dd><code>:18317/management.html</code></dd>
-                <dt>部署</dt>
-                <dd>Docker 或原生包，安装向导可同时部署 CPA</dd>
-              </dl>
-              <div class="terminal">
-                <div class="terminal-bar"><span>bash</span><span>安装向导</span></div>
-                <pre><code>curl -fsSLO https://raw.githubusercontent.com/cpamp-hq/cpamp/main/bin/install-cpamp.sh
-bash install-cpamp.sh</code></pre>
-              </div>
-              <div class="path-links">
-                <a class="text-link" href="https://cpamp-docs.seakee.dev/deployment/installer.html">安装完整模式</a>
-                <a href="https://cpamp-docs.seakee.dev/deployment/docker.html">Docker 部署</a>
-                <a href="https://cpamp-docs.seakee.dev/guide/choosing-a-panel.html">如何选择</a>
-              </div>
-            </article>
+          <div class="notice notice-upgrade">
+            <p><strong>从 1.x 升级：</strong><code>seakee/cpa-manager-plus:latest</code> 属于 1.x 线。请勿把已有的 1.x 数据目录直接挂到 v2 容器——v2 使用独立隔离的 <code>/data</code> 卷。使用固定版本的 v2 镜像运行 <code>bin/upgrade-cpamp-v2.sh</code>，脚本会先备份并对账旧数据，绝不写入 1.x 数据目录。<a href="https://cpamp-docs.seakee.dev/operations/update.html">查看 1.x 升级到 v2 指南</a>。</p>
           </div>
         </div>
       </section>
@@ -605,69 +642,70 @@ bash install-cpamp.sh</code></pre>
         <div class="container">
           <div class="section-head">
             <span class="eyebrow">版本通道</span>
-            <h2 id="channels-heading">稳定可靠，也看得见未来</h2>
-            <p>生产环境推荐使用 1.x 稳定版；v2 发布候选版（<code>v2.0.0-rc.2</code>）、交互式在线演示与 <code>/next/</code> 文档现已开放。</p>
+            <h2 id="channels-heading">v2.0.0 已成为默认稳定版</h2>
+            <p><code>v2.0.0</code> 是主发布线与默认安装通道。1.x 线转入 <code>maint/1.14</code> 维护分支，自 v2.0.0 GA 起仅提供 90 天有限维护；其文档与演示已归档至 <code>/v1/</code>。</p>
           </div>
           <div class="channels-stack">
-            <article class="channel channel-stable">
-              <div class="channel-stable-copy">
-                <h3>1.x 稳定版 <span class="tag tag-ok">Stable</span></h3>
-                <p>当前推荐用于生产的版本，最新为 v1.14.14。支持轻量面板与完整模式。使用 Docker 安装时，请执行 <code>docker pull seakee/cpa-manager-plus:latest</code>。</p>
-              </div>
-              <div class="path-links">
-                <a class="text-link" href="https://cpamp-docs.seakee.dev/">1.x 文档</a>
-                <a href="https://github.com/cpamp-hq/cpamp/releases/latest">下载最新版</a>
-                <a href="https://hub.docker.com/r/seakee/cpa-manager-plus">Docker Hub</a>
-              </div>
-            </article>
-
             <article class="channel channel-v2">
               <div class="v2-top">
                 <div class="v2-copy">
-                  <h3>v2 发布候选版 <span class="tag tag-brand">v2.0.0-rc.2 · 发布候选版</span></h3>
-                  <p>单容器内聚受管 CPA v8 网关、宿主机单目录存储、Linux / macOS / Windows 六平台原生安装包与后台签名自更新；支持从 1.x 只读对账升级。</p>
+                  <h3>v2.0.0 <span class="tag tag-brand">稳定版 · 推荐</span></h3>
+                  <p>单容器内聚受管 CPA <code>v8.1.29</code> 网关、宿主机单目录存储、Linux / macOS / Windows 六平台原生安装包与后台签名自更新。</p>
                   <div class="v2-actions">
-                    <a class="btn btn-primary btn-sm" href="https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.0-rc.2">获取 v2.0.0-rc.2</a>
-                    <a class="btn btn-secondary btn-sm" href="https://cpamp-demo.seakee.dev/v2/">体验 v2 发布候选版在线演示</a>
-                    <a href="https://cpamp-docs.seakee.dev/next/">v2 文档</a>
-                    <a href="https://cpamp-docs.seakee.dev/next/deployment/agent-playbook.html">AI Agent 部署指南</a>
+                    <a class="btn btn-primary btn-sm" href="https://github.com/cpamp-hq/cpamp/releases/latest">获取 v2.0.0</a>
+                    <a class="btn btn-secondary btn-sm" href="https://cpamp-demo.seakee.dev/">体验 v2 在线演示</a>
+                    <a href="https://cpamp-docs.seakee.dev/">v2 文档</a>
+                    <a href="https://cpamp-docs.seakee.dev/deployment/agent-playbook.html">AI Agent 部署指南</a>
                   </div>
                 </div>
                 <figure class="shot-stage v2-visual">
-                  <img src="/assets/img/v2-preview-split-zh.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="CPAMP v2 发布候选版单镜像运行时与受管 CPA v8 控制面亮暗斜切双主题预览" />
+                  <img src="/assets/img/v2-preview-split-zh.webp" width="2720" height="1760" loading="lazy" decoding="async" alt="CPAMP v2.0.0 单镜像运行时与受管 CPA v8 控制面亮暗斜切双主题预览" />
                 </figure>
               </div>
 
               <div class="v2-grid">
-                <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/deployment/docker.html">
+                <a class="v2-card" href="https://cpamp-docs.seakee.dev/deployment/docker.html">
                   <div class="v2-card-head">
                     <h4>单镜像内聚运行时与宿主机单目录存储</h4>
                     <span class="v2-card-arrow" aria-hidden="true">→</span>
                   </div>
                   <p>单一容器（<code>full</code> 内置固定 CPA <code>v8.1.29</code>，<code>slim</code> 对接外部 CPA <code>&gt;= v8.0.55</code>）与 Linux、macOS 与 Windows（<code>amd64</code> / <code>arm64</code>）原生包开箱即用；可选宿主机单目录 Bind 存储（<code>bin/cpamp-docker-storage.sh</code>）自动预检文件系统与权限。</p>
-                  <p>候选版镜像：<code>seakee/cpamp:2.0.0-rc.2-full</code> 或 <code>ghcr.io/cpamp-hq/cpamp:2.0.0-rc.2-full</code>。</p>
+                  <p>固定版本标签：<code>seakee/cpamp:2.0.0</code>（<code>slim</code>）与 <code>seakee/cpamp:2.0.0-full</code>（<code>full</code>，内置 CPA <code>v8.1.29</code>）。滚动标签：<code>:latest</code>、<code>:slim</code>、<code>:2</code>、<code>:2.0</code> 跟随 <code>slim</code>；<code>:full</code> 跟随 <code>full</code>。<code>ghcr.io/cpamp-hq/cpamp</code> 发布相同标签。</p>
                 </a>
-                <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/gateway/clients.html">
+                <a class="v2-card" href="https://cpamp-docs.seakee.dev/gateway/clients.html">
                   <div class="v2-card-head">
                     <h4>双随机前缀与默认阻断网关</h4>
                     <span class="v2-card-arrow" aria-hidden="true">→</span>
                   </div>
                   <p>默认生成相互独立的 16 位随机控制前缀与推理前缀；无前缀根路径、<code>/v1/*</code> 与 <code>/management.html</code> 默认严格阻断，同时完整直通 OpenAI、Claude、Gemini、Codex 与 WebSocket。</p>
                 </a>
-                <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/operations/update.html">
+                <a class="v2-card" href="https://cpamp-docs.seakee.dev/operations/update.html">
                   <div class="v2-card-head">
                     <h4>后台签名自更新与 1.x 受控升级</h4>
                     <span class="v2-card-arrow" aria-hidden="true">→</span>
                   </div>
                   <p>无需挂载 Docker Socket，后台即可完成官方数字签名校验、自动备份与异常自动回退的一键在线/离线更新；1.x 用户可通过 <code>bin/upgrade-cpamp-v2.sh</code> 完成原卷只读备份、四域对账与可回滚迁移。</p>
                 </a>
-                <a class="v2-card" href="https://cpamp-docs.seakee.dev/next/guide/runtime-model.html">
+                <a class="v2-card" href="https://cpamp-docs.seakee.dev/guide/runtime-model.html">
                   <div class="v2-card-head">
-                    <h4>实测生效密钥与隔离插件沙箱</h4>
+                    <h4>实测生效密钥与受信插件托管</h4>
                     <span class="v2-card-arrow" aria-hidden="true">→</span>
                   </div>
-                  <p>客户端 API Key 保存即完成加密落盘、网关下发与真实鉴权探测，支持 128+ 多密钥扩展与末把有效密钥保护；前端插件运行于独立不透明源 CSP 沙箱与 Fetch 隔离边界。</p>
+                  <p>客户端 API Key 保存即完成加密落盘、网关下发与真实鉴权探测，支持 128+ 多密钥扩展与末把有效密钥保护；前端插件从 CPAMP Plugins Store 同源托管，并通过 <code>Plugin Host Bridge v1</code> 代发请求，同时强制 <code>SAMEORIGIN</code>、<code>no-referrer</code>、<code>nosniff</code> 与 Fetch Metadata 校验。</p>
                 </a>
+              </div>
+            </article>
+
+            <article class="channel channel-legacy">
+              <div class="channel-stable-copy">
+                <h3>1.x 旧版维护线 <span class="tag tag-warn">旧版维护</span></h3>
+                <p>冻结在 <code>maint/1.14</code> 维护分支，自 v2.0.0 GA 起仅提供 90 天有限维护。Docker 镜像请拉取 <code>seakee/cpa-manager-plus:1</code>、<code>:1.14</code> 或 <code>:latest</code>，三者均停留在 1.x 线。上游 CLIProxyAPI 将于 <strong>2027-01-01 00:00 UTC</strong> 移除 <code>/v0/management/*</code> 接口——1.x 需停留在兼容的 CPA 版本，或在截止前迁移到 v2。</p>
+              </div>
+              <div class="path-links">
+                <a class="text-link" href="https://cpamp-docs.seakee.dev/v1/">1.x 旧版文档</a>
+                <a href="https://cpamp-demo.seakee.dev/v1/">1.x 演示</a>
+                <a href="https://cpamp-docs.seakee.dev/operations/update.html">1.x 升级到 v2 指南</a>
+                <a href="https://hub.docker.com/r/seakee/cpa-manager-plus">Docker Hub</a>
               </div>
             </article>
           </div>
@@ -691,7 +729,7 @@ bash install-cpamp.sh</code></pre>
             </details>
             <details class="faq-item">
               <summary>轻量面板和完整模式有什么区别？</summary>
-              <p>轻量面板替换 CPA 在 <code>:8317/management.html</code> 托管的管理界面，不增加任何服务或数据库。完整模式运行 Manager Server（<code>:18317/management.html</code>），提供持久化请求历史、成本分析、服务端巡检与健康检查。</p>
+              <p>轻量面板替换 CPA 在 <code>:8317/management.html</code> 托管的管理界面，不增加任何服务或数据库。完整模式在 <code>:18317</code> 上以独立随机控制与推理前缀运行 Manager Server（无前缀 <code>/management.html</code> 返回 <code>404</code>），提供持久化请求历史、成本分析、服务端巡检与健康检查。</p>
             </details>
             <details class="faq-item">
               <summary>数据保存在哪里？</summary>
@@ -699,7 +737,7 @@ bash install-cpamp.sh</code></pre>
             </details>
             <details class="faq-item">
               <summary>支持哪些 Provider？</summary>
-              <p>CPA 支持的模型服务均可管理，最新列表见 <a href="https://cpamp-docs.seakee.dev/next/manual/ai-providers.html">开发者文档</a>。配额窗口追踪、冷却策略与定时健康检查适用于具备可观测配额或健康信号的渠道。</p>
+              <p>CPA 支持的模型服务均可管理，最新列表见 <a href="https://cpamp-docs.seakee.dev/manual/ai-providers.html">开发者文档</a>。配额窗口追踪、冷却策略与定时健康检查适用于具备可观测配额或健康信号的渠道。</p>
             </details>
             <details class="faq-item">
               <summary>CPAMP 面向哪些用户？</summary>
@@ -742,7 +780,7 @@ bash install-cpamp.sh</code></pre>
             <ul>
               <li><a href="#features">功能</a></li>
               <li><a href="#deploy">部署方式</a></li>
-              <li><a href="https://cpamp-demo.seakee.dev/v2/">在线演示</a></li>
+              <li><a href="https://cpamp-demo.seakee.dev/">在线演示</a></li>
               <li><a href="https://github.com/cpamp-hq/cpamp/releases">发布记录</a></li>
             </ul>
           </div>
@@ -750,8 +788,9 @@ bash install-cpamp.sh</code></pre>
             <h4>文档</h4>
             <ul>
               <li><a href="https://cpamp-docs.seakee.dev/guide/getting-started.html">快速开始</a></li>
-              <li><a href="https://cpamp-docs.seakee.dev/">1.x 文档</a></li>
-              <li><a href="https://cpamp-docs.seakee.dev/next/">v2 发布候选版文档</a></li>
+              <li><a href="https://cpamp-docs.seakee.dev/deployment/docker.html">Docker 部署</a></li>
+              <li><a href="https://cpamp-docs.seakee.dev/operations/update.html">从 1.x 升级</a></li>
+              <li><a href="https://cpamp-docs.seakee.dev/v1/">1.x 旧版文档</a></li>
             </ul>
           </div>
           <div class="footer-col">

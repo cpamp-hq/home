@@ -1,6 +1,6 @@
 ---
 name: cpamp-deploy
-description: Choose and deploy CPAMP for CPA / CLIProxyAPI v8 — Lightweight Panel via panel-github-repository, Full Mode with Docker or the installer, or the v2.0.0-rc.2 Release Candidate — and locate official docs and the v2 Agent Playbook.
+description: Choose and deploy CPAMP for CPA / CLIProxyAPI v8 — the v2.0.0 single-image runtime, External CPA slim mode, Lightweight Panel via panel-github-repository, or the 1.x legacy maintenance line — and locate official docs and the AI Agent Playbook.
 ---
 
 # CPAMP Deploy
@@ -9,11 +9,45 @@ CPAMP is a self-hosted AI gateway observability, token cost analytics, and opera
 
 ## Step 1 — Check the prerequisite
 
-Confirm CPA / CLIProxyAPI is running. The 1.x Stable channel is `v1.14.14`; the `v2.0.0-rc.2` Release Candidate ships a single-container runtime that can bundle CPA `v8.1.29` itself.
+Confirm CPA / CLIProxyAPI is running (or let the v2.0.0 single-image runtime bundle CPA `v8.1.29` itself). `v2.0.0` is the primary release line and default install channel; 1.x is the legacy maintenance line on `maint/1.14`.
 
 ## Step 2 — Choose a deployment mode
 
-### Option A: Lightweight Panel (existing CPA, no extra services)
+### Option A: Single-Image Runtime (recommended for v2.0.0)
+
+One container runs CPAMP and a supervised CPA `v8.1.29`, with a single `/data` volume and dual random access prefixes. Console on the control prefix at `:18317`.
+
+```bash
+docker run -d --name cpamp \
+  -p 18317:18317 -v cpamp-data:/data \
+  --restart unless-stopped \
+  --stop-timeout 150 \
+  -e CPAMP_PUBLIC_ORIGIN='https://cpamp.example.com' \
+  seakee/cpamp:2.0.0-full
+docker exec -u 10002:10002 cpamp cpamp initialize
+```
+
+- Immutable images: `seakee/cpamp:2.0.0` (`slim`) and `seakee/cpamp:2.0.0-full` (`full`, bundles CPA `v8.1.29`); rolling aliases `:latest`, `:slim`, `:2`, `:2.0` track `slim` and `:full` tracks `full`; `ghcr.io/cpamp-hq/cpamp` publishes the same tags.
+- Docker guide: https://cpamp-docs.seakee.dev/en/deployment/docker.html
+- Upgrade from 1.x: https://cpamp-docs.seakee.dev/en/operations/update.html
+
+### Option B: External CPA (v2.0.0 slim)
+
+Connect CPAMP to a CPA `v8` you already run. Managed routing stays in CPA; CPAMP adds history, cost analytics and health checks. Console on the control prefix at `:18317`.
+
+```bash
+docker run -d --name cpamp \
+  -p 18317:18317 -v cpamp-data:/data \
+  --restart unless-stopped \
+  --stop-timeout 150 \
+  -e CPAMP_PUBLIC_ORIGIN='https://cpamp.example.com' \
+  seakee/cpamp:2.0.0
+docker exec -u 10002:10002 cpamp cpamp initialize
+```
+
+Docs: https://cpamp-docs.seakee.dev/en/deployment/docker.html · Host bind storage: https://cpamp-docs.seakee.dev/en/deployment/host-bind-storage.html
+
+### Option C: Lightweight Panel (existing CPA, no extra services)
 
 Use when CPA is already running and you only want the management UI replaced. It adds no processes, ports or databases. Open `:8317/management.html` and sign in with the CPA Management Key.
 
@@ -27,33 +61,17 @@ remote-management:
 
 Guide: https://cpamp-docs.seakee.dev/en/deployment/cpa-panel.html
 
-### Option B: Full Mode (recommended for history, cost and automation)
+### Option D: 1.x legacy maintenance
 
-Runs Manager Server at `:18317/management.html` with persistent request history, cost analytics, server-side inspection, health checks and automation. Deploy with Docker or a native package; the installer can deploy CPA too.
+Frozen to the `maint/1.14` maintenance branch with limited maintenance for 90 days from v2.0.0 GA. Supports Lightweight Panel and Full Mode; Docker images stay on `seakee/cpa-manager-plus:1`, `:1.14` or `:latest`. 1.x users migrate via `bin/upgrade-cpamp-v2.sh` (read-only backups and rollback).
 
-```bash
-curl -fsSLO https://raw.githubusercontent.com/cpamp-hq/cpamp/main/bin/install-cpamp.sh
-bash install-cpamp.sh
-```
+- 1.x legacy docs: https://cpamp-docs.seakee.dev/v1/en/
+- 1.x demo: https://cpamp-demo.seakee.dev/v1/
 
-Docs: https://cpamp-docs.seakee.dev/en/deployment/installer.html · Docker: https://cpamp-docs.seakee.dev/en/deployment/docker.html · Choosing a panel: https://cpamp-docs.seakee.dev/en/guide/choosing-a-panel.html
+## Step 3 — Follow the official AI Agent Playbook and docs
 
-For 1.x Docker: `docker pull seakee/cpa-manager-plus:latest`.
-
-### Option C: v2 Release Candidate (`v2.0.0-rc.2`)
-
-Try the next generation when you want an all-in-one single-container runtime with supervised CPA v8, optional single-directory host bind storage, six-platform Linux / macOS / Windows Native packages, and signed in-app self-updates.
-
-- Candidate images: `seakee/cpamp:2.0.0-rc.2-full` or `ghcr.io/cpamp-hq/cpamp:2.0.0-rc.2-full` (`full` bundles CPA `v8.1.29`; `slim` connects to external CPA `>= v8.0.55`).
-- 1.x users migrate via `bin/upgrade-cpamp-v2.sh` (read-only backups and rollback).
-- Release: https://github.com/cpamp-hq/cpamp/releases/tag/v2.0.0-rc.2
-- Live demo: https://cpamp-demo.seakee.dev/v2/
-- v2 docs: https://cpamp-docs.seakee.dev/next/en/
-
-## Step 3 — Follow the official v2 Agent Playbook and docs
-
-- v2 Agent Playbook (agent-oriented deployment instructions): https://cpamp-docs.seakee.dev/next/agent-deploy-v2.en.md
-- 1.x Stable docs: https://cpamp-docs.seakee.dev/en/
+- AI Agent Playbook (agent-oriented deployment instructions): https://cpamp-docs.seakee.dev/en/deployment/agent-playbook.html
+- v2.0.0 Stable docs: https://cpamp-docs.seakee.dev/en/
 - Docs AI index: https://cpamp-docs.seakee.dev/llms.txt
 - Homepage overview: https://cpamp.seakee.dev/llms.txt
 - Source repository: https://github.com/cpamp-hq/cpamp
@@ -61,5 +79,6 @@ Try the next generation when you want an all-in-one single-container runtime wit
 ## Guardrails
 
 - Back up the local data directory (SQLite history, `data.key`) before upgrades or migration.
+- Do not mount an existing 1.x data directory into a v2 container — v2 keeps its own isolated `/data` volume.
 - Only operate CPAMP instances and provider credentials you are authorized to manage.
 - Never treat CPAMP as a model proxy; routing and upstream auth belong to CPA / CLIProxyAPI.
