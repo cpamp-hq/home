@@ -17,7 +17,8 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(SCRIPT_DIR, '..');
@@ -357,6 +358,7 @@ export async function runCaptureWithBrowser(browser) {
       { key: 'monitoring', route: '/v2/monitoring', cardMode: false, refreshQuota: false },
       { key: 'usage-analytics', route: '/v2/usage-analytics', cardMode: false, refreshQuota: false },
       { key: 'credential-quota', route: '/v2/accounts', cardMode: true, refreshQuota: true },
+      { key: 'plugins', route: '/v2/plugins', cardMode: false, refreshQuota: false },
     ];
 
     for (const loc of [
@@ -509,9 +511,65 @@ export async function runCaptureWithBrowser(browser) {
   }
 }
 
+const CHROME_EXECUTABLE_CANDIDATES = [
+  process.env.CHROME_PATH,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+].filter(Boolean);
+
+function findChromeExecutable() {
+  return CHROME_EXECUTABLE_CANDIDATES.find((candidate) => fs.existsSync(candidate));
+}
+
+async function loadPuppeteer() {
+  for (const moduleName of ['puppeteer', 'puppeteer-core']) {
+    try {
+      const mod = await import(moduleName);
+      return { puppeteer: mod.default ?? mod, moduleName };
+    } catch (err) {
+      if (err?.code !== 'ERR_MODULE_NOT_FOUND' && !/Cannot find (package|module)/i.test(String(err))) {
+        throw err;
+      }
+    }
+  }
+  const searchDirs = (process.env.NODE_PATH || '')
+    .split(path.delimiter)
+    .map((dir) => dir.trim())
+    .filter(Boolean);
+  for (const dir of searchDirs) {
+    const req = createRequire(path.join(dir, 'package.json'));
+    for (const moduleName of ['puppeteer', 'puppeteer-core']) {
+      try {
+        const resolved = req.resolve(moduleName);
+        const mod = await import(pathToFileURL(resolved).href);
+        return { puppeteer: mod.default ?? mod, moduleName };
+      } catch {
+        // try next search directory / package
+      }
+    }
+  }
+  throw new Error(
+    'Unable to load puppeteer or puppeteer-core. Install one into the workspace or set NODE_PATH before running capture-showcase.'
+  );
+}
+
 async function main() {
-  const puppeteer = await import('puppeteer');
-  const browser = await puppeteer.default.launch({ headless: true });
+  const { puppeteer } = await loadPuppeteer();
+  let browser;
+  try {
+    browser = await puppeteer.launch({ headless: true });
+  } catch (err) {
+    const executablePath = findChromeExecutable();
+    if (!executablePath) throw err;
+    console.warn(`Default browser launch failed (${err.message}); falling back to ${executablePath}`);
+    browser = await puppeteer.launch({ headless: true, executablePath });
+  }
   try {
     await runCaptureWithBrowser(browser);
   } finally {
