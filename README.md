@@ -17,6 +17,7 @@ Static bilingual project homepage for [CPAMP](https://github.com/cpamp-hq/cpamp)
 - English is the default language at `/` and `x-default`; Chinese lives at `/zh/`. Both pages carry `canonical`, reciprocal `hreflang`, Open Graph / Twitter cards and a JSON-LD graph (`Organization`, `WebSite`, `WebPage`, `SoftwareApplication`, `FAQPage`).
 - The visible FAQ section and the `FAQPage` JSON-LD must stay in sync, and `softwareVersion` in JSON-LD must match the version pill.
 - `robots.txt` points to `sitemap.xml`, which lists both language URLs with `xhtml:link` alternates; bump `<lastmod>` when page content changes.
+- AI/GEO discovery layer: `llms.txt`, `llms-zh.txt` and `llms-full.txt` mirror the homepage version, links and install commands (`<link rel="describedby">` on both pages), `robots.txt` carries the `Content-Signal` directive, and `/.well-known/agent-skills/` publishes the `cpamp-deploy` skill (RFC v0.2.0 discovery index + `SKILL.md`). The deploy workflow uploads hidden files (`.nojekyll`, `.well-known/`) with `include-hidden-files: true`. Keep the `SKILL.md` `sha256` digest in `index.json` in sync whenever the skill changes.
 - `/en/` is a `noindex` redirect to `/` that keeps the previously published English URL working.
 
 ## Repository Layout
@@ -28,6 +29,11 @@ Static bilingual project homepage for [CPAMP](https://github.com/cpamp-hq/cpamp)
 │   └── capture-showcase.mjs       # Reproduces Retina WebP showcase shots & OG cards from local demo
 └── site/
     ├── .nojekyll
+    ├── .well-known/
+    │   └── agent-skills/
+    │       ├── cpamp-deploy/
+    │       │   └── SKILL.md       # cpamp-deploy agent skill
+    │       └── index.json         # RFC v0.2.0 Agent Skills discovery index
     ├── 404.html                   # Bilingual 404 page (English first)
     ├── apple-touch-icon.png
     ├── assets/
@@ -44,6 +50,9 @@ Static bilingual project homepage for [CPAMP](https://github.com/cpamp-hq/cpamp)
     ├── favicon.ico
     ├── favicon.svg
     ├── index.html                 # English homepage (/)
+    ├── llms-full.txt              # Full technical overview for AI assistants
+    ├── llms-zh.txt                # Chinese overview for AI assistants
+    ├── llms.txt                   # English overview for AI assistants
     ├── robots.txt
     ├── site.webmanifest
     ├── sitemap.xml
