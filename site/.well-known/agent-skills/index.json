@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "cpamp-deploy",
+      "type": "skill-md",
+      "description": "Choose and deploy CPAMP for CPA / CLIProxyAPI v8 — Lightweight Panel via panel-github-repository, Full Mode with Docker or the installer, or the v2.0.0-rc.2 Release Candidate — and locate official docs and the v2 Agent Playbook.",
+      "url": "/.well-known/agent-skills/cpamp-deploy/SKILL.md",
+      "digest": "sha256:6ccef589cb2b7ab5a8eb6f02b89cecb13f66ddf3b190ab228289e714c56d17c6"
+    }
+  ]
+}
