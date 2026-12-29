@@ -15,7 +15,7 @@ CPAMP 是 CPA / CLIProxyAPI 的开源（MIT）配套管理面板。模型路由�
 ## 版本通道
 
 - **v2.0.0 稳定版** — 主发布线与默认安装通道。单容器内聚受管 CPA `v8.1.29` 网关、可选宿主机单目录 Bind 存储、Linux / macOS / Windows 六平台原生安装包（`amd64` / `arm64`）与后台签名自更新。固定镜像：`seakee/cpamp:2.0.0`（`slim`）与 `seakee/cpamp:2.0.0-full`（`full`，内置 CPA `v8.1.29`）；滚动标签 `:latest`、`:slim`、`:2`、`:2.0` 跟随 `slim`，`:full` 跟随 `full`；`ghcr.io/cpamp-hq/cpamp` 发布相同标签。发布页：https://github.com/cpamp-hq/cpamp/releases/latest
-- **1.x 旧版维护线** — 冻结在 `maint/1.14` 维护分支，自 v2.0.0 GA 起仅提供 90 天有限维护，支持轻量面板与完整模式。`seakee/cpa-manager-plus:1` 与 `:1.14` 跟随 1.x 维护版本，而 `seakee/cpa-manager-plus` 上的 `:latest` 仍冻结在 1.x（未迁移至 v2）。文档：https://cpamp-docs.seakee.dev/v1/ · 演示：https://cpamp-demo.seakee.dev/v1/ · 迁移指南：https://cpamp-docs.seakee.dev/operations/update.html
+- **1.x 旧版维护线** — 冻结在 `maint/1.14` 维护分支，提供 90 天有限维护（至 2027-03-30），支持轻量面板与完整模式。`seakee/cpa-manager-plus:1` 与 `:1.14` 跟随 1.x 维护版本，而 `seakee/cpa-manager-plus` 上的 `:latest` 仍冻结在 1.x（未迁移至 v2）。文档：https://cpamp-docs.seakee.dev/v1/ · 演示：https://cpamp-demo.seakee.dev/v1/ · 迁移指南：https://cpamp-docs.seakee.dev/operations/update.html
 
 ### v2.0.0 亮点
 

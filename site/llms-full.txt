@@ -130,7 +130,7 @@ Links: release https://github.com/cpamp-hq/cpamp/releases/latest · live demo ht
 
 ### 1.x legacy maintenance
 
-Frozen to the `maint/1.14` maintenance branch with limited maintenance for 90 days from v2.0.0 GA. Supports Lightweight Panel and Full Mode. `seakee/cpa-manager-plus:1` and `:1.14` track 1.x maintenance releases, while `:latest` on `seakee/cpa-manager-plus` stays frozen on 1.x (not moved to v2). The upstream CLIProxyAPI `/v0/management/*` endpoints are removed on 2027-01-01 00:00 UTC — 1.x stays on a compatible CPA version or migrates to v2 before that cutoff.
+Frozen to the `maint/1.14` maintenance branch with limited maintenance for 90 days through 2027-03-30. Supports Lightweight Panel and Full Mode. `seakee/cpa-manager-plus:1` and `:1.14` track 1.x maintenance releases, while `:latest` on `seakee/cpa-manager-plus` stays frozen on 1.x (not moved to v2). The upstream CLIProxyAPI `/v0/management/*` endpoints are removed on 2027-01-01 00:00 UTC — 1.x stays on a compatible CPA version or migrates to v2 before that cutoff.
 
 - 1.x legacy docs: https://cpamp-docs.seakee.dev/v1/en/
 - 1.x demo: https://cpamp-demo.seakee.dev/v1/

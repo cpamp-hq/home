@@ -63,7 +63,7 @@ Guide: https://cpamp-docs.seakee.dev/en/deployment/cpa-panel.html
 
 ### Option D: 1.x legacy maintenance
 
-Frozen to the `maint/1.14` maintenance branch with limited maintenance for 90 days from v2.0.0 GA. Supports Lightweight Panel and Full Mode; `seakee/cpa-manager-plus:1` and `:1.14` track 1.x maintenance releases, while `:latest` on `seakee/cpa-manager-plus` stays frozen on 1.x (not moved to v2). 1.x users migrate via `bin/upgrade-cpamp-v2.sh` (read-only backups and rollback).
+Frozen to the `maint/1.14` maintenance branch with limited maintenance for 90 days through 2027-03-30. Supports Lightweight Panel and Full Mode; `seakee/cpa-manager-plus:1` and `:1.14` track 1.x maintenance releases, while `:latest` on `seakee/cpa-manager-plus` stays frozen on 1.x (not moved to v2). 1.x users migrate via `bin/upgrade-cpamp-v2.sh` (read-only backups and rollback).
 
 - 1.x legacy docs: https://cpamp-docs.seakee.dev/v1/en/
 - 1.x demo: https://cpamp-demo.seakee.dev/v1/
