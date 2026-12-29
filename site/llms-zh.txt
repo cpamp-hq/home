@@ -15,7 +15,7 @@ CPAMP 是 CPA / CLIProxyAPI 的开源（MIT）配套管理面板。模型路由�
 ## 版本通道
 
 - **v2.0.0 稳定版** — 主发布线与默认安装通道。单容器内聚受管 CPA `v8.1.29` 网关、可选宿主机单目录 Bind 存储、Linux / macOS / Windows 六平台原生安装包（`amd64` / `arm64`）与后台签名自更新。固定镜像：`seakee/cpamp:2.0.0`（`slim`）与 `seakee/cpamp:2.0.0-full`（`full`，内置 CPA `v8.1.29`）；滚动标签 `:latest`、`:slim`、`:2`、`:2.0` 跟随 `slim`，`:full` 跟随 `full`；`ghcr.io/cpamp-hq/cpamp` 发布相同标签。发布页：https://github.com/cpamp-hq/cpamp/releases/latest
-- **1.x 旧版维护线** — 冻结在 `maint/1.14` 维护分支，自 v2.0.0 GA 起仅提供 90 天有限维护，支持轻量面板与完整模式。Docker 镜像停留在 `seakee/cpa-manager-plus:1`、`:1.14` 或 `:latest`。文档：https://cpamp-docs.seakee.dev/v1/en/ · 演示：https://cpamp-demo.seakee.dev/v1/ · 迁移指南：https://cpamp-docs.seakee.dev/en/operations/update.html
+- **1.x 旧版维护线** — 冻结在 `maint/1.14` 维护分支，自 v2.0.0 GA 起仅提供 90 天有限维护，支持轻量面板与完整模式。`seakee/cpa-manager-plus:1` 与 `:1.14` 跟随 1.x 维护版本，而 `seakee/cpa-manager-plus` 上的 `:latest` 仍冻结在 1.x（未迁移至 v2）。文档：https://cpamp-docs.seakee.dev/v1/ · 演示：https://cpamp-demo.seakee.dev/v1/ · 迁移指南：https://cpamp-docs.seakee.dev/operations/update.html
 
 ### v2.0.0 亮点
 
@@ -40,7 +40,7 @@ docker run -d --name cpamp \
 docker exec -u 10002:10002 cpamp cpamp initialize
 ```
 
-Docker 部署指南：https://cpamp-docs.seakee.dev/en/deployment/docker.html · 从 1.x 升级：https://cpamp-docs.seakee.dev/en/operations/update.html · 原生安装包：https://cpamp-docs.seakee.dev/en/deployment/native.html
+Docker 部署指南：https://cpamp-docs.seakee.dev/deployment/docker.html · 从 1.x 升级：https://cpamp-docs.seakee.dev/operations/update.html · 原生安装包：https://cpamp-docs.seakee.dev/deployment/native.html
 
 ### 接入已有 CPA（v2.0.0 slim）
 
@@ -56,7 +56,7 @@ docker run -d --name cpamp \
 docker exec -u 10002:10002 cpamp cpamp initialize
 ```
 
-Docker 部署指南：https://cpamp-docs.seakee.dev/en/deployment/docker.html · 宿主机单目录存储：https://cpamp-docs.seakee.dev/en/deployment/host-bind-storage.html
+Docker 部署指南：https://cpamp-docs.seakee.dev/deployment/docker.html · 宿主机单目录存储：https://cpamp-docs.seakee.dev/deployment/host-bind-storage.html
 
 ### 轻量面板
 
@@ -68,7 +68,7 @@ remote-management:
   panel-github-repository: 'https://github.com/cpamp-hq/cpamp'
 ```
 
-安装指南：https://cpamp-docs.seakee.dev/en/deployment/cpa-panel.html
+安装指南：https://cpamp-docs.seakee.dev/deployment/cpa-panel.html
 
 ## 隐私与自托管保证
 
@@ -81,7 +81,7 @@ remote-management:
 
 ## 支持的 Provider
 
-CPA 支持的模型服务均可管理 —— Codex、Claude、Gemini、Vertex、xAI、Devin、Muse / Meta 以及 OpenAI 兼容服务。最新列表见 Provider 支持矩阵：https://cpamp-docs.seakee.dev/en/manual/ai-providers.html。配额窗口追踪、冷却策略与定时健康检查适用于具备可观测配额或健康信号的渠道。
+CPA 支持的模型服务均可管理 —— Codex、Claude、Gemini、Vertex、xAI、Devin、Muse / Meta 以及 OpenAI 兼容服务。最新列表见 Provider 支持矩阵：https://cpamp-docs.seakee.dev/manual/ai-providers.html。配额窗口追踪、冷却策略与定时健康检查适用于具备可观测配额或健康信号的渠道。
 
 ## 链接
 
@@ -90,9 +90,9 @@ CPA 支持的模型服务均可管理 —— Codex、Claude、Gemini、Vertex、
 - 英文 AI 概览：https://cpamp.seakee.dev/llms.txt
 - 完整技术概览：https://cpamp.seakee.dev/llms-full.txt
 - Agent Skills 发现索引：https://cpamp.seakee.dev/.well-known/agent-skills/index.json
-- v2.0.0 稳定版文档：https://cpamp-docs.seakee.dev/en/
+- v2.0.0 稳定版文档：https://cpamp-docs.seakee.dev/
 - 文档 AI 索引：https://cpamp-docs.seakee.dev/llms.txt
-- AI Agent 部署指南：https://cpamp-docs.seakee.dev/en/deployment/agent-playbook.html
+- AI Agent 部署指南：https://cpamp-docs.seakee.dev/deployment/agent-playbook.html
 - 源码仓库：https://github.com/cpamp-hq/cpamp
 - Docker Hub：https://hub.docker.com/r/seakee/cpamp
 - 作者 / 实体索引：https://seakee.dev/llms.txt

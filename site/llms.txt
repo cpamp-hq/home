@@ -15,7 +15,7 @@ CPAMP is an open-source (MIT) companion panel for CPA / CLIProxyAPI. Model routi
 ## Release channels
 
 - **v2.0.0 Stable** — the primary release line and default install channel. All-in-one single-container runtime with supervised CPA `v8.1.29`, optional single-directory host bind storage, six-platform Linux / macOS / Windows Native packages (`amd64` / `arm64`), and signed in-app self-updates. Immutable images: `seakee/cpamp:2.0.0` (`slim`) and `seakee/cpamp:2.0.0-full` (`full`, bundles CPA `v8.1.29`); rolling aliases `:latest`, `:slim`, `:2`, `:2.0` track `slim` and `:full` tracks `full`. `ghcr.io/cpamp-hq/cpamp` publishes the same tags. Release: https://github.com/cpamp-hq/cpamp/releases/latest
-- **1.x legacy maintenance** — frozen to the `maint/1.14` maintenance branch with limited maintenance for 90 days from v2.0.0 GA. Supports Lightweight Panel and Full Mode. Docker images stay on `seakee/cpa-manager-plus:1`, `:1.14` or `:latest`. Docs: https://cpamp-docs.seakee.dev/v1/en/ · Demo: https://cpamp-demo.seakee.dev/v1/ · Migration guide: https://cpamp-docs.seakee.dev/en/operations/update.html
+- **1.x legacy maintenance** — frozen to the `maint/1.14` maintenance branch with limited maintenance for 90 days from v2.0.0 GA. Supports Lightweight Panel and Full Mode. `seakee/cpa-manager-plus:1` and `:1.14` track 1.x maintenance releases, while `:latest` on `seakee/cpa-manager-plus` stays frozen on 1.x (not moved to v2). Docs: https://cpamp-docs.seakee.dev/v1/en/ · Demo: https://cpamp-demo.seakee.dev/v1/ · Migration guide: https://cpamp-docs.seakee.dev/en/operations/update.html
 
 ### v2.0.0 highlights
 
